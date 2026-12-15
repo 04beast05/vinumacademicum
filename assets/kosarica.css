@@ -218,3 +218,10 @@ html.va-modal-open body{ position:fixed; left:0; right:0; width:100%; height:aut
   .va-modal-sheet h2{ font-size:30px; }
   .va-modal-sheet{ padding:24px 20px 28px; }
 }
+
+/* ---------- bazna cijena i napomena o cijenama ---------- */
+.wine-anchor{ text-align:center; font-family:'DM Sans',sans-serif; font-weight:400; font-size:11px; line-height:1.3; color:#868686; margin-top:6px; }
+.wines-price-note{ font-family:'DM Sans',sans-serif; font-weight:500; font-size:12px; line-height:1.3; color:#494949; margin-top:12px; }
+.va-price-note{ font-family:'DM Sans',sans-serif; font-weight:400; font-size:12px; line-height:1.4; color:#686868; margin:10px 0 0; }
+.wine-modal-anchor{ font-family:'DM Sans',sans-serif; font-weight:400; font-size:13px; color:#868686; margin-top:6px; }
+@media (max-width: 900px){ .wines-price-note{ font-size:10px; } .wine-anchor{ font-size:10px; } }

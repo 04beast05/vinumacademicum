@@ -27,5 +27,11 @@
     track.appendChild(copy);
     track.style.setProperty('--dur', Math.max(20, Math.round(list.scrollWidth / 55)) + 's'); // ~55 px/s
   }
-  window.addEventListener('load', initMarquee);
+  // Pričekaj da cms.js ubaci logotipe dodane u panelu (najviše 2,5 s), pa tek onda složi petlju.
+  window.addEventListener('load', function(){
+    var cms = window.VA_CMS && window.VA_CMS.applied;
+    if (!cms) return initMarquee();
+    var gotovo = false, kreni = function(){ if (!gotovo){ gotovo = true; initMarquee(); } };
+    cms.then(kreni, kreni); setTimeout(kreni, 2500);
+  });
 })();
