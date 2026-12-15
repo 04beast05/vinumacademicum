@@ -23,6 +23,8 @@
   function trgovinaUkljucena(){ var c = cms(); return !(c && c.shopEnabled && c.shopEnabled() === false); }
   function postavka(k, def){ var c = cms(), v = c && c.setting ? c.setting(k) : undefined; return v === undefined || v === null ? def : v; }
   function idKartice(card, nameEl){ return card.getAttribute('data-product-id') || slug(nameEl.textContent.trim()); }
+  function nemaNaStanju(id){ return !!(products[id] && products[id].out); }
+  function imaNedostupnih(){ return load().some(function(i){ return nemaNaStanju(i.id); }); }
   function cijena(id){ var p = products[id]; return p && p.price != null ? Number(p.price) : null; }
   function kartonText(q){ var k = Math.floor(q / KARTON), o = q % KARTON; if (!k) return ''; return k + (k === 1 ? ' karton' : ' kartona') + (o ? ' + ' + o + ' boca' : ''); }
   function ukupno(c){ // null ako je bilo koja stavka bez cijene
@@ -124,7 +126,7 @@
   /* ---------- proizvodi i cijene iz Supabasea ---------- */
   function upisiProizvode(rows){
     products = {};
-    rows.forEach(function(p){ products[p.id] = { name:p.name, price:p.price, anchor:p.anchor_price }; });
+    rows.forEach(function(p){ products[p.id] = { name:p.name, price:p.price, anchor:p.anchor_price, out:p.in_stock === false }; });
   }
   function ucitajProizvode(){
     var c = cms();
@@ -155,6 +157,14 @@
         an.textContent = postavka('anchor_label', 'Bazna cijena (10. 9. 2026.)') + ': ' + eur(Number(a));
         an.hidden = false;
       } else an.hidden = true;
+      // vino koje trenutno nije na stanju: oznaka i onemogućeno dodavanje u košaricu
+      var out = !!products[id].out, st = card.querySelector('.va-stock'), buy = card.querySelector('.va-buy');
+      if (out && !st){ st = document.createElement('p'); st.className = 'va-stock'; st.textContent = postavka('out_of_stock_label', 'Trenutno nije na stanju'); an.parentNode.insertBefore(st, an.nextSibling); }
+      if (!out && st) st.remove();
+      if (buy){
+        buy.classList.toggle('is-out', out);
+        var addB = buy.querySelector('.va-add'); if (addB){ addB.disabled = out; if (out) addB.textContent = 'Nije na stanju'; else if (addB.textContent === 'Nije na stanju') addB.textContent = 'Dodaj u košaricu'; }
+      }
     });
   }
 
@@ -251,6 +261,7 @@
       return '<div class="va-line" data-id="'+esc(i.id)+'">' +
         '<div class="va-line-img">'+(i.img ? '<img src="'+esc(i.img)+'" alt="'+esc(i.name)+'">' : '')+'</div>' +
         '<div class="va-line-info"><div class="va-line-name">'+esc(i.name)+'</div>' +
+        (nemaNaStanju(i.id) ? '<div class="va-line-warn" role="alert">Ovo vino trenutno nije na stanju – uklonite ga iz košarice (×).</div>' : '') +
         '<div class="va-line-sub">'+(p != null ? eur(p)+' / boca · ' : '')+i.qty+' boca'+(kt ? ' · <b>'+kt+'</b>' : '')+(p != null ? ' · <b>'+eur(p * i.qty)+' s PDV-om</b>' : '')+'</div>' +
         '<div class="va-line-ctrl"><div class="va-qty"><button type="button" data-a="-1" aria-label="Manje">−</button><span class="va-q">'+i.qty+'</span><button type="button" data-a="1" aria-label="Više">+</button></div>' +
         '<button type="button" class="va-link" data-a="k">+ Karton (6)</button></div></div>' +
@@ -407,6 +418,7 @@
     if (saljem) return;                       // sprječava višestruko slanje višestrukim klikom
     var c = load(), msg = document.getElementById('vaMsg'), btn = document.getElementById('vaSend');
     if (!c.length) return;
+    if (imaNedostupnih()){ msg.textContent = 'U košarici je vino koje trenutno nije na stanju. Uklonite ga pa pošaljite narudžbu.'; msg.className = 'va-msg is-err'; return; }
     if (!trgovinaUkljucena()){ msg.textContent = 'Narudžbe putem web-stranice trenutno nisu moguće.'; msg.className = 'va-msg is-err'; return; }
     if (!configured){ msg.textContent = 'Stranica još nije povezana sa Supabaseom (postavite SUPABASE_URL i ključ u assets/kosarica.js).'; msg.className = 'va-msg is-err'; return; }
     var body = podaci();
@@ -459,7 +471,11 @@
     postaviTip('individual'); vratiNacrt();
     form.addEventListener('input', function(e){ if (e.target.name) greska(e.target, ''); spremiNacrt(); });
     form.addEventListener('change', spremiNacrt);
-    form.addEventListener('submit', function(e){ e.preventDefault(); if (validiraj()) prikaziPregled(); });
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      if (imaNedostupnih()){ var w = document.querySelector('.va-line-warn'); if (w) w.scrollIntoView({ behavior:'smooth', block:'center' }); return; }
+      if (validiraj()) prikaziPregled();
+    });
     document.getElementById('vaBack').addEventListener('click', nazadNaObrazac);
     document.getElementById('vaSend').addEventListener('click', posalji);
     document.getElementById('vaModalClose').addEventListener('click', zatvoriModal);
