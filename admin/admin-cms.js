@@ -114,120 +114,169 @@
       products = r[0].data || []; renderVina();
     }).catch(fail);
   }
+  var aTimers = {};
+  function autosave(id, fn, ms){ clearTimeout(aTimers[id]); aTimers[id] = setTimeout(fn, ms == null ? 900 : ms); }
+  function stamp(el, st){ if (!el) return; el.className = 'save-state ' + st; el.textContent = st === 'ok' ? 'Spremljeno ✓' : st === 'busy' ? 'Spremam…' : st === 'err' ? 'Nije spremljeno! Provjerite internet.' : ''; }
+  function winesChanged(){ document.dispatchEvent(new CustomEvent('va:wines-changed')); }
+  function updProduct(id, row, st){
+    stamp(st, 'busy');
+    return sb.from('products').update(row).eq('id', id).then(ok).then(function(){
+      stamp(st, 'ok');
+      var p = products.filter(function(x){ return x.id === id; })[0]; if (p) Object.assign(p, row);
+      A.reloadProducts(); winesChanged();
+    }).catch(function(e){ stamp(st, 'err'); fail(e); });
+  }
+  function tog(t, on, onL, offL){
+    return '<button type="button" class="sw sw-sm" role="switch" aria-checked="' + on + '" data-t="' + t + '" data-on="' + esc(onL) + '" data-off="' + esc(offL) + '"><span class="sw-k"></span><span class="sw-t">' + (on ? onL : offL) + '</span></button>';
+  }
   function renderVina(){
     var lbl = settings.anchor_label != null ? settings.anchor_label : 'Bazna cijena (10. 9. 2026.)';
     var note = settings.prices_note != null ? settings.prices_note : 'Sve cijene su s PDV-om i vrijede od 10. 9. 2026.';
+    var outL = settings.out_of_stock_label || 'Trenutno nije na stanju';
     var show = settings.show_anchor_prices !== false;
     $('vinaHost').innerHTML =
-      '<div class="box"><h2 class="box-t">1. Natpisi uz cijene</h2>' +
+      '<div class="box"><div class="box-head"><h2 class="box-t">Popis vina</h2><button class="btn big" id="wAdd">+ Dodaj novo vino</button></div>' +
+        '<p class="small"><b>Na stranici</b> – vino se prikazuje u kolekciji. <b>Na stanju</b> – kad je isključeno, vino se vidi s oznakom „' + esc(outL) + '” i ne može se naručiti. ' +
+        'Cijene se spremaju same čim prestanete tipkati (pišite sa zarezom, npr. 8,15). Redoslijed mijenjate povlačenjem za ručicu ⠿ ili strelicama.</p>' +
+        '<div class="wl-head"><span></span><span>Vino</span><span>Cijena €</span><span>Bazna €</span><span>Na stranici</span><span>Na stanju</span><span></span></div>' +
+        '<ul class="wl" id="wl">' + products.map(function(p, i){
+          return '<li class="wl-row' + (p.active ? '' : ' is-off') + (p.in_stock === false ? ' is-out' : '') + '" data-id="' + esc(p.id) + '" draggable="true">' +
+            '<span class="wl-drag" title="Povucite za premještanje">⠿</span>' +
+            '<span class="wl-name"><span class="wl-thumb">' + (p.image_url ? '<img src="' + esc(absMedia(p.image_url)) + '" alt="">' : '') + '</span><span><b>' + esc(p.name) + '</b><small>' + esc([p.vrsta, p.godina].filter(Boolean).join(' · ') || '—') + '</small></span></span>' +
+            '<span><input inputmode="decimal" data-f="price" value="' + fmt(p.price) + '" aria-label="Cijena ' + esc(p.name) + '"></span>' +
+            '<span><input inputmode="decimal" data-f="anchor_price" value="' + fmt(p.anchor_price) + '" aria-label="Bazna cijena ' + esc(p.name) + '"></span>' +
+            '<span>' + tog('active', !!p.active, 'Prikazano', 'Skriveno') + '</span>' +
+            '<span>' + tog('in_stock', p.in_stock !== false, 'Na stanju', 'Nema') + '</span>' +
+            '<span class="wl-act"><button class="btn ghost sq" data-mv="-1" aria-label="Pomakni gore"' + (i === 0 ? ' disabled' : '') + '>↑</button>' +
+            '<button class="btn ghost sq" data-mv="1" aria-label="Pomakni dolje"' + (i === products.length - 1 ? ' disabled' : '') + '>↓</button>' +
+            '<button class="btn" data-edit>Uredi</button><span class="save-state" data-st></span></span></li>';
+        }).join('') + '</ul></div>' +
+      '<div class="box"><div class="box-head"><h2 class="box-t">Natpisi uz cijene</h2><span class="save-state" id="sState"></span></div>' +
         '<label class="lbl">Natpis uz baznu cijenu<input id="sAnchor" value="' + esc(lbl) + '"></label>' +
         '<p class="small">Prikazuje se ispod cijene svakog vina, npr. „' + esc(lbl) + ': 7,90 €”.</p>' +
         '<label class="lbl">Napomena ispod popisa vina<input id="sNote" value="' + esc(note) + '"></label>' +
-        '<label class="check"><input type="checkbox" id="sShow"' + (show ? ' checked' : '') + '> Prikaži bazne cijene na stranici</label>' +
-        '<div class="row-end"><button class="btn big" id="sSave">Spremi natpise</button></div></div>' +
+        '<label class="lbl">Oznaka za vino koje nije na stanju<input id="sOut" value="' + esc(outL) + '"></label>' +
+        '<label class="check"><input type="checkbox" id="sShow"' + (show ? ' checked' : '') + '> Prikaži bazne cijene na stranici</label></div>';
 
-      '<div class="box"><h2 class="box-t">2. Cijene svih vina</h2>' +
-        '<p class="small"><b>Cijena</b> je prava cijena po kojoj se vino prodaje. <b>Bazna cijena</b> je cijena na referentni dan (10. 9. 2026.) i ne mijenja se sama. ' +
-        'Ako vinu promijenite cijenu, bazna ostaje ista – upravo je tako propisano. Iznose pišite sa zarezom, npr. 8,15. Prazna cijena = „cijena prema ponudi”.</p>' +
-        '<table class="price-t"><thead><tr><th>Vino</th><th>Cijena (€)</th><th>Bazna cijena (€)</th><th>Na stranici</th></tr></thead><tbody>' +
-        products.map(function(p){
-          return '<tr data-id="' + esc(p.id) + '"><td><b>' + esc(p.name) + '</b></td>' +
-            '<td><input inputmode="decimal" data-f="price" value="' + fmt(p.price) + '" aria-label="Cijena ' + esc(p.name) + '"></td>' +
-            '<td><input inputmode="decimal" data-f="anchor_price" value="' + fmt(p.anchor_price) + '" aria-label="Bazna cijena ' + esc(p.name) + '"></td>' +
-            '<td>' + (p.active ? '<span class="pill on">Prikazano</span>' : '<span class="pill off">Sakriveno</span>') + '</td></tr>';
-        }).join('') +
-        '</tbody></table><div class="row-end"><span class="small" id="pState"></span><button class="btn big" id="pSave" disabled>Spremi sve cijene</button></div></div>' +
-
-      '<div class="box"><h2 class="box-t">3. Opisi, slike i redoslijed vina</h2>' +
-        '<p class="small">Kliknite <b>Uredi</b> za opis, sliku boce, sortu, godinu i ostale podatke iz skočnog prozora vina. Strelicama mijenjate redoslijed na stranici.</p>' +
-        '<div class="wine-list">' + products.map(function(p, i){
-          return '<div class="wine-item' + (p.active ? '' : ' is-off') + '" data-id="' + esc(p.id) + '">' +
-            '<div class="wine-thumb">' + (p.image_url ? '<img src="' + esc(absMedia(p.image_url)) + '" alt="">' : '') + '</div>' +
-            '<div class="wine-meta"><b>' + esc(p.name) + '</b><span>' + esc([p.vrsta, p.godina].filter(Boolean).join(' · ') || '—') + (p.active ? '' : ' · <em>sakriveno</em>') + '</span></div>' +
-            '<div class="wine-btns"><button class="btn ghost sq" data-mv="-1" aria-label="Pomakni gore"' + (i === 0 ? ' disabled' : '') + '>↑</button>' +
-            '<button class="btn ghost sq" data-mv="1" aria-label="Pomakni dolje"' + (i === products.length - 1 ? ' disabled' : '') + '>↓</button>' +
-            '<button class="btn big" data-edit>Uredi</button></div></div>';
-        }).join('') + '</div>' +
-        '<div class="row-end"><a class="btn ghost big as-link" target="_blank" rel="noopener" href="' + esc(previewLink('index', 'index.kolekcija-vina')) + '">Pogledaj na stranici</a><button class="btn big" id="wAdd">+ Dodaj novo vino</button></div></div>';
-
-    $('sSave').onclick = function(){
-      var b = this; b.disabled = true;
-      Promise.all([saveSetting('anchor_label', $('sAnchor').value.trim()), saveSetting('prices_note', $('sNote').value.trim()), saveSetting('show_anchor_prices', $('sShow').checked)])
-        .then(function(){ toast('Natpisi su spremljeni.'); }).catch(fail).then(function(){ b.disabled = false; });
+    var st = $('sState');
+    var saveSettings = function(){
+      stamp(st, 'busy');
+      Promise.all([saveSetting('anchor_label', $('sAnchor').value.trim()), saveSetting('prices_note', $('sNote').value.trim()),
+                   saveSetting('out_of_stock_label', $('sOut').value.trim() || 'Trenutno nije na stanju'), saveSetting('show_anchor_prices', $('sShow').checked)])
+        .then(function(){ stamp(st, 'ok'); winesChanged(); }).catch(function(e){ stamp(st, 'err'); fail(e); });
     };
-    var tbody = $('vinaHost').querySelector('.price-t tbody');
-    tbody.addEventListener('input', function(){ $('pSave').disabled = false; $('pState').textContent = 'Imate nespremljene promjene.'; if (!tbody.dataset.d){ tbody.dataset.d = 1; setDirty(true); } });
-    $('pSave').onclick = function(){
-      var rows = [], bad = null;
-      Array.prototype.forEach.call(tbody.querySelectorAll('tr'), function(tr){
-        var p = products.filter(function(x){ return x.id === tr.dataset.id; })[0];
-        var price = num(tr.querySelector('[data-f=price]').value), anchor = num(tr.querySelector('[data-f=anchor_price]').value);
-        if ((price !== null && isNaN(price)) || (anchor !== null && isNaN(anchor))){ bad = p.name; tr.classList.add('bad'); return; }
-        tr.classList.remove('bad');
-        if (price !== (p.price == null ? null : Number(p.price)) || anchor !== (p.anchor_price == null ? null : Number(p.anchor_price))) rows.push({ id:p.id, price:price, anchor_price:anchor });
-      });
-      if (bad){ toast('Neispravan iznos kod vina „' + bad + '”. Upišite npr. 8,15.', true); return; }
-      if (!rows.length){ toast('Nema promjena.'); return; }
-      var b = this; b.disabled = true;
-      Promise.all(rows.map(function(r){ return sb.from('products').update({ price:r.price, anchor_price:r.anchor_price }).eq('id', r.id).then(ok); }))
-        .then(function(){ if (tbody.dataset.d){ setDirty(false); } toast('Spremljeno: ' + rows.length + (rows.length === 1 ? ' vino.' : ' vina.')); A.reloadProducts(); return loadVina(); })
-        .catch(function(e){ b.disabled = false; fail(e); });
-    };
-    $('vinaHost').querySelector('.wine-list').addEventListener('click', function(e){
-      var it = e.target.closest('.wine-item'); if (!it) return;
-      if (e.target.closest('[data-edit]')) return editWine(products.filter(function(p){ return p.id === it.dataset.id; })[0]);
-      var mv = e.target.closest('[data-mv]'); if (mv) return moveWine(it.dataset.id, +mv.dataset.mv);
+    ['sAnchor', 'sNote', 'sOut'].forEach(function(id){ $(id).addEventListener('input', function(){ stamp(st, 'busy'); autosave('settings', saveSettings); }); });
+    $('sShow').onchange = saveSettings;
+
+    var wl = $('wl');
+    wl.addEventListener('input', function(e){
+      var inp = e.target.closest('input[data-f]'); if (!inp) return;
+      var li = inp.closest('li'), id = li.dataset.id, f = inp.dataset.f, v = num(inp.value), stEl = li.querySelector('[data-st]');
+      inp.classList.toggle('bad', v !== null && isNaN(v));
+      if (v !== null && isNaN(v)){ stamp(stEl, 'err'); stEl.textContent = 'Upišite npr. 8,15'; return; }
+      stamp(stEl, 'busy');
+      autosave('p:' + id + ':' + f, function(){ var row = {}; row[f] = v; updProduct(id, row, stEl); });
+    });
+    wl.addEventListener('click', function(e){
+      var li = e.target.closest('li'); if (!li) return; var id = li.dataset.id;
+      var t = e.target.closest('[data-t]');
+      if (t){
+        var on = t.getAttribute('aria-checked') !== 'true', row = {}; row[t.dataset.t] = on;
+        t.setAttribute('aria-checked', on); t.querySelector('.sw-t').textContent = on ? t.dataset.on : t.dataset.off;
+        li.classList.toggle(t.dataset.t === 'active' ? 'is-off' : 'is-out', !on);
+        updProduct(id, row, li.querySelector('[data-st]'));
+        return;
+      }
+      if (e.target.closest('[data-edit]')) return editWine(products.filter(function(p){ return p.id === id; })[0]);
+      var mv = e.target.closest('[data-mv]'); if (mv) return moveWine(id, +mv.dataset.mv);
+    });
+    // povlačenje (drag & drop)
+    var drag = null;
+    wl.addEventListener('dragstart', function(e){
+      if (e.target.closest('input,button')){ e.preventDefault(); return; }
+      drag = e.target.closest('li'); if (!drag) return; drag.classList.add('is-drag');
+      try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', drag.dataset.id); } catch(x){}
+    });
+    wl.addEventListener('dragover', function(e){
+      if (!drag) return; e.preventDefault();
+      var li = e.target.closest('li'); if (!li || li === drag) return;
+      var r = li.getBoundingClientRect(); wl.insertBefore(drag, e.clientY > r.top + r.height / 2 ? li.nextSibling : li);
+    });
+    wl.addEventListener('dragend', function(){
+      if (!drag) return; drag.classList.remove('is-drag'); drag = null;
+      var ids = Array.prototype.map.call(wl.children, function(li){ return li.dataset.id; });
+      saveOrder(ids);
     });
     $('wAdd').onclick = function(){ editWine(null); };
   }
-  function moveWine(id, d){
-    var i = products.findIndex(function(p){ return p.id === id; }), j = i + d;
-    if (i < 0 || j < 0 || j >= products.length) return;
-    var list = products.slice(); var t = list[i]; list[i] = list[j]; list[j] = t;
-    Promise.all(list.map(function(p, k){ return p.sort_order === k + 1 ? null : sb.from('products').update({ sort_order:k + 1 }).eq('id', p.id).then(ok); }))
-      .then(function(){ toast('Redoslijed je spremljen.'); A.reloadProducts(); loadVina(); }).catch(fail);
+  function saveOrder(ids){
+    var list = ids.map(function(id){ return products.filter(function(p){ return p.id === id; })[0]; }).filter(Boolean);
+    Promise.all(list.map(function(p, k){ return p.sort_order === k + 1 ? null : sb.from('products').update({ sort_order:k + 1 }).eq('id', p.id).then(ok).then(function(){ p.sort_order = k + 1; }); }))
+      .then(function(){ toast('Redoslijed je spremljen.'); A.reloadProducts(); winesChanged(); products = list; renderVina(); }).catch(fail);
   }
-  function editWine(p){
-    var isNew = !p; p = p || { active:true, img_class:'' };
-    var f = function(name, label, val, area, help){
-      return '<label class="lbl">' + label + (area ? '<textarea data-w="' + name + '" rows="4">' + esc(val || '') + '</textarea>' : '<input data-w="' + name + '" value="' + esc(val == null ? '' : val) + '">') + '</label>' + (help ? '<p class="small">' + help + '</p>' : '');
+  function moveWine(id, d){
+    var ids = products.map(function(p){ return p.id; }), i = ids.indexOf(id), j = i + d;
+    if (i < 0 || j < 0 || j >= ids.length) return;
+    var t = ids[i]; ids[i] = ids[j]; ids[j] = t;
+    saveOrder(ids);
+  }
+  function editWine(p, onDone){
+    var isNew = !p; p = p || { active:true, in_stock:true, img_class:'' };
+    var f = function(name, label, val, area){
+      return '<label class="lbl">' + label + (area ? '<textarea data-w="' + name + '" rows="4">' + esc(val || '') + '</textarea>' : '<input data-w="' + name + '" value="' + esc(val == null ? '' : val) + '">') + '</label>';
     };
     var img = p.image_url || '';
-    A.openModal('<h3>' + (isNew ? 'Novo vino' : esc(p.name)) + '</h3><p class="sub">Polja koja ostavite prazna neće se prikazati u skočnom prozoru vina.</p>' +
+    A.openModal('<div class="mwrap"><div class="box-head"><h3>' + (isNew ? 'Novo vino' : esc(p.name)) + '</h3>' + (isNew ? '' : '<span class="save-state" id="wState">Sve se sprema samo</span>') + '</div>' +
+      '<p class="sub">' + (isNew ? 'Upišite barem naziv i kliknite „Dodaj vino”. Nakon toga se sve sprema samo.' : 'Sve što promijenite sprema se samo. Polja koja ostavite prazna neće se prikazati u skočnom prozoru vina.') + '</p>' +
       '<div class="fgap">' + f('name', 'Naziv vina*', p.name) +
+      '<div class="two"><label class="check"><input type="checkbox" data-w="active"' + (p.active ? ' checked' : '') + '> Prikaži na stranici</label>' +
+        '<label class="check"><input type="checkbox" data-w="in_stock"' + (p.in_stock !== false ? ' checked' : '') + '> Na stanju (može se naručiti)</label></div>' +
       '<div class="img-edit"><div class="img-prev" id="wImgPrev">' + (img ? '<img src="' + esc(absMedia(img)) + '" alt="">' : '<span>Nema slike</span>') + '</div>' +
         '<div><button type="button" class="btn ghost big" id="wImg">Promijeni sliku boce</button><p class="small">Najbolje: PNG s prozirnom pozadinom, uspravna boca.</p>' +
         '<label class="lbl">Veličina boce na kartici<select data-w="img_class">' + IMG_CLASSES.map(function(c){ return '<option value="' + c[0] + '"' + ((p.img_class || '') === c[0] ? ' selected' : '') + '>' + c[1] + '</option>'; }).join('') + '</select></label></div></div>' +
-      '<div class="two">' + f('price', 'Cijena (€)', fmt(p.price)) + f('anchor_price', 'Bazna cijena (€)', fmt(p.anchor_price), false) + '</div>' +
+      '<div class="two">' + f('price', 'Cijena (€)', fmt(p.price)) + f('anchor_price', 'Bazna cijena (€)', fmt(p.anchor_price)) + '</div>' +
       '<div class="two">' + f('vrsta', 'Vrsta (npr. Bijelo vino)', p.vrsta) + f('godina', 'Godina berbe', p.godina) + '</div>' +
       '<div class="three">' + f('vol', 'Alkohol (npr. 12,5% vol.)', p.vol) + f('kolicina', 'Količina (npr. 0,75 L)', p.kolicina) + f('tip', 'Tip (npr. Suho vino)', p.tip) + '</div>' +
       f('opis', 'Opis vina', p.opis, true) + f('gastro', 'Gastro preporuka', p.gastro, true) +
       f('posluzivanje', 'Temperatura i posluživanje', p.posluzivanje, true) + f('cuvanje', 'Uvjeti čuvanja', p.cuvanje, true) +
-      '<label class="check"><input type="checkbox" data-w="active"' + (p.active ? ' checked' : '') + '> Prikaži ovo vino na stranici i u košarici</label>' +
-      '<div class="msg" id="wErr"></div></div>' +
-      '<div class="modal-actions"><button class="btn ghost big" data-mclose>Odustani</button><button class="btn big" id="wSave">' + (isNew ? 'Dodaj vino' : 'Spremi') + '</button></div>');
-    var box = $('mBody');
-    $('wImg').onclick = function(){
-      var b = this; b.disabled = true;
-      chooseAndUpload('img', 'vina').then(function(url){ if (url){ img = url; $('wImgPrev').innerHTML = '<img src="' + esc(url) + '" alt="">'; toast('Slika je učitana – kliknite Spremi.'); } })
-        .catch(fail).then(function(){ b.disabled = false; });
-    };
-    $('wSave').onclick = function(){
+      '<div class="msg" id="wErr" role="alert"></div></div>' +
+      '<div class="modal-actions">' + (isNew ? '<button class="btn ghost big" data-mclose>Odustani</button><button class="btn big" id="wSave">Dodaj vino</button>' : '<button class="btn big" id="wDone">Gotovo – zatvori</button>') + '</div></div>');
+    var box = $('mBody').querySelector('.mwrap');   // vlastiti omotač: slušači nestaju kad se prozor zatvori
+    var collect = function(){
       var v = function(n){ var el = box.querySelector('[data-w="' + n + '"]'); return el.type === 'checkbox' ? el.checked : el.value.trim(); };
-      var err = $('wErr'); err.textContent = '';
       var row = { name:v('name'), vrsta:v('vrsta') || null, godina:v('godina') || null, vol:v('vol') || null, kolicina:v('kolicina') || null, tip:v('tip') || null,
                   opis:v('opis') || null, gastro:v('gastro') || null, posluzivanje:v('posluzivanje') || null, cuvanje:v('cuvanje') || null,
-                  img_class:v('img_class'), active:v('active'), image_url:img || null, price:num(v('price')), anchor_price:num(v('anchor_price')) };
-      if (!row.name){ err.textContent = 'Upišite naziv vina.'; return; }
-      if (isNaN(row.price) || isNaN(row.anchor_price)){ err.textContent = 'Neispravan iznos. Upišite npr. 8,15.'; return; }
-      var b = this, q; b.disabled = true;
-      if (isNew){
-        var id = slug(row.name), n = 2; while (products.some(function(x){ return x.id === id; })) id = slug(row.name) + '-' + (n++);
-        row.id = id; row.sort_order = products.reduce(function(m, x){ return Math.max(m, x.sort_order || 0); }, 0) + 1;
-        if (row.anchor_price === null && row.price !== null) row.anchor_price = row.price;
-        q = sb.from('products').insert(row);
-      } else q = sb.from('products').update(row).eq('id', p.id);
-      q.then(ok).then(function(){ A.closeModal(); toast(isNew ? 'Vino je dodano.' : 'Spremljeno.'); A.reloadProducts(); loadVina(); })
+                  img_class:v('img_class'), active:v('active'), in_stock:v('in_stock'), image_url:img || null, price:num(v('price')), anchor_price:num(v('anchor_price')) };
+      if (!row.name) return 'Upišite naziv vina.';
+      if (isNaN(row.price) || isNaN(row.anchor_price)) return 'Neispravan iznos. Upišite npr. 8,15.';
+      return row;
+    };
+    var saveNow = function(){
+      var err = $('wErr'); if (!err || !box.querySelector('[data-w="name"]')) return Promise.resolve();   // prozor je već zatvoren
+      var row = collect();
+      if (typeof row === 'string'){ err.textContent = row; stamp($('wState'), 'err'); $('wState').textContent = 'Nije spremljeno – ispravite označeno'; return Promise.resolve(); }
+      err.textContent = '';
+      return updProduct(p.id, row, $('wState')).then(function(){ if ($('vinaHost') && !$('tCijene').hidden) renderVina(); });
+    };
+    $('wImg').onclick = function(){
+      var b = this; b.disabled = true;
+      chooseAndUpload('img', 'vina').then(function(url){ if (url){ img = url; $('wImgPrev').innerHTML = '<img src="' + esc(url) + '" alt="">'; if (!isNew) saveNow(); else toast('Slika je učitana.'); } })
+        .catch(fail).then(function(){ b.disabled = false; });
+    };
+    if (!isNew){
+      box.addEventListener('input', function(){ stamp($('wState'), 'busy'); autosave('wine:' + p.id, saveNow, 800); });
+      box.addEventListener('change', function(e){ if (e.target.type === 'checkbox' || e.target.tagName === 'SELECT') saveNow(); });
+      $('wDone').onclick = function(){ clearTimeout(aTimers['wine:' + p.id]); saveNow().then(function(){ A.closeModal(); if (onDone) onDone(); }); };
+      return;
+    }
+    $('wSave').onclick = function(){
+      var row = collect(), err = $('wErr');
+      if (typeof row === 'string'){ err.textContent = row; return; }
+      var b = this; b.disabled = true;
+      var id = slug(row.name), n = 2; while (products.some(function(x){ return x.id === id; })) id = slug(row.name) + '-' + (n++);
+      row.id = id; row.sort_order = products.reduce(function(m, x){ return Math.max(m, x.sort_order || 0); }, 0) + 1;
+      if (row.anchor_price === null && row.price !== null) row.anchor_price = row.price;
+      sb.from('products').insert(row).then(ok).then(function(){ A.closeModal(); toast('Vino je dodano.'); A.reloadProducts(); winesChanged(); loadVina(); if (onDone) onDone(); })
         .catch(function(e){ b.disabled = false; err.textContent = 'Spremanje nije uspjelo: ' + (e.message || e); });
     };
   }
@@ -283,7 +332,7 @@
     return items;
   }
   function loadSadrzaj(){
-    var host = $('sadrzajHost');
+    var host = $('sadrzajHost'); if (!host) return Promise.resolve();
     host.innerHTML = '<div class="loading">Učitavanje…</div>';
     return Promise.all([loadOverrides(), Promise.all(['index', 'kontakt', 'kosarica', 'gdpr'].map(parsePage))]).then(function(){ renderSadrzaj(); })
       .catch(function(e){ host.innerHTML = '<div class="empty">' + esc(e.message || e) + '<br>Je li pokrenuta datoteka <b>003_sadrzaj_stranice.sql</b>?</div>'; });
@@ -368,7 +417,10 @@
   }
   function wireCard(card, it){
     var saveBtn = card.querySelector('[data-save]'), changed = false;
-    var mark = function(){ if (!saveBtn) return; if (!changed){ changed = true; setDirty(true); } saveBtn.disabled = false; card.classList.add('is-dirty'); };
+    var mark = function(){
+      if (!saveBtn) return; if (!changed){ changed = true; setDirty(true); } saveBtn.disabled = false; card.classList.add('is-dirty'); saveBtn.textContent = 'Spremam…';
+      clearTimeout(card.__t); card.__t = setTimeout(function(){ if (!saveBtn.disabled) saveBtn.click(); }, 1200);   // automatsko spremanje
+    };
     card.addEventListener('input', function(e){ if (e.target.matches('[data-v],[data-href],[data-alt]')) mark(); });
     card.querySelectorAll('.rt-bar button').forEach(function(b){
       b.onmousedown = function(e){ e.preventDefault(); };
@@ -379,7 +431,14 @@
         mark();
       };
     });
-    var done = function(msg){ if (changed){ setDirty(false); changed = false; } toast(msg); return loadOverrides().then(function(){ var n = itemCard(it); card.replaceWith(n); }); };
+    var done = function(msg){
+      if (changed){ setDirty(false); changed = false; }
+      return loadOverrides().then(function(){
+        // dok osoba još piše u ovom polju, ne crtaj ga ponovno (ne smije izgubiti kursor)
+        if (card.contains(document.activeElement) && saveBtn){ saveBtn.textContent = 'Spremljeno ✓'; saveBtn.disabled = true; card.classList.remove('is-dirty'); card.classList.add('is-changed'); return; }
+        toast(msg); var n = itemCard(it); card.replaceWith(n);
+      });
+    };
     if (saveBtn) saveBtn.onclick = function(){
       var row = { key:it.key }, v = card.querySelector('[data-v]');
       if (v) row.value = it.kind === 'rich' ? v.innerHTML.trim() : v.value.replace(/\s+$/, '');
@@ -387,7 +446,7 @@
       var al = card.querySelector('[data-alt]'); if (al) row.alt = al.value.trim();
       if (v && it.kind !== 'rich' && !row.value.trim() && it.kind !== 'ph'){ toast('Tekst ne može biti prazan. Ako ga ne želite prikazati, označite „Sakrij na stranici”.', true); return; }
       saveBtn.disabled = true;
-      sb.from('site_content').upsert(row, { onConflict:'key' }).then(ok).then(function(){ return done('Spremljeno – promjena je na stranici.'); }).catch(function(e){ saveBtn.disabled = false; fail(e); });
+      sb.from('site_content').upsert(row, { onConflict:'key' }).then(ok).then(function(){ return done('Spremljeno ✓'); }).catch(function(e){ saveBtn.disabled = false; saveBtn.textContent = 'Spremi'; fail(e); });
     };
     var up = card.querySelector('[data-up]');
     if (up) up.onclick = function(){
@@ -487,7 +546,8 @@
         '<p class="small">Kad je isključeno: nestaju gumbi „Dodaj u košaricu”, ikona i poveznice košarice, a narudžbe se ne mogu poslati. Vina i cijene i dalje se vide.</p></div>' +
         switchHtml('shop', shopOn) + '</div>' +
         '<label class="lbl">Poruka na stranici Košarica dok je trgovina isključena<textarea id="shopMsg" rows="3">' + esc(closedMsg) + '</textarea></label>' +
-        '<div class="row-end"><button class="btn big" id="shopMsgSave">Spremi poruku</button></div></div>';
+        '<div class="row-end"><span class="save-state" id="shopMsgState"></span></div></div>' + (A.extraSettingsHtml ? A.extraSettingsHtml(settings) : '') +
+        '<h2 style="margin-top:40px">Dijelovi stranica</h2><p class="small">Isto možete napraviti i u „Uredi stranicu” – tamo vidite i kako stranica izgleda.</p>';
       PAGES.filter(function(p){ return p.id !== 'g'; }).forEach(function(pg){
         var secs = Array.prototype.map.call(pageCache[pg.id].querySelectorAll('[data-va-section]'), function(s){ return s.getAttribute('data-va-section'); });
         html += '<div class="box"><h2 class="box-t">' + esc(pg.name) + '</h2>' + secs.map(function(k){
@@ -496,7 +556,8 @@
         }).join('') + '</div>';
       });
       host.innerHTML = html;
-      $('shopMsgSave').onclick = function(){ var b = this; b.disabled = true; saveSetting('shop_closed_message', $('shopMsg').value.trim()).then(function(){ toast('Poruka je spremljena.'); }).catch(fail).then(function(){ b.disabled = false; }); };
+      $('shopMsg').addEventListener('input', function(){ stamp($('shopMsgState'), 'busy'); autosave('shopmsg', function(){ saveSetting('shop_closed_message', $('shopMsg').value.trim()).then(function(){ stamp($('shopMsgState'), 'ok'); }).catch(function(e){ stamp($('shopMsgState'), 'err'); fail(e); }); }); });
+      if (A.wireExtraSettings) A.wireExtraSettings(host, settings, saveSetting, autosave, stamp);
       host.querySelectorAll('[data-sw]').forEach(function(btn){
         btn.onclick = function(){
           var k = btn.dataset.sw, on = btn.getAttribute('aria-checked') !== 'true';
@@ -519,9 +580,13 @@
   /* ================= pokretanje ================= */
   function openTab(t){
     if (t === 'cijene') loadVina();
-    if (t === 'sadrzaj'){ if (!loadedOnce.sadrzaj){ loadedOnce.sadrzaj = 1; } loadSadrzaj(); }
     if (t === 'dijelovi') loadDijelovi();
   }
   document.addEventListener('va:tab', function(e){ openTab(e.detail); });
   document.addEventListener('va:admin-enter', function(){ pageCache = {}; });
+
+  // zajedničke funkcije za uređivač (admin-editor.js) i ostale dijelove (admin-extra.js)
+  A.cms = { loadList:loadSadrzaj, editWine:editWine, chooseAndUpload:chooseAndUpload, absMedia:absMedia, loadVina:loadVina, confirmBox:confirmBox,
+            fail:fail, ok:ok, autosave:autosave, stamp:stamp, saveSetting:saveSetting, loadSettings:loadSettings, settings:function(){ return settings; },
+            products:function(){ return products; }, setProducts:function(l){ products = l; }, sectionNames:SECTION_NAMES, groupNames:GROUP_NAMES, num:num, fmt:fmt, slug:slug };
 })();

@@ -217,3 +217,28 @@ Stranica u pregledniku posjetitelja (`localStorage`, ključ `va_cms_v1`) pamti z
   - **Promijeni broj narudžbe** – broj mora biti jedinstven; promjena se bilježi u povijesti.
   - **Obriši narudžbu** – trajno. U tablici `order_deletions` ostaje samo broj, iznos, tko i kada je obrisao te razlog (bez podataka kupca, zbog GDPR-a).
 - **Podaci prodavatelja na potvrdama** (dno kartice Narudžbe): naziv, adresa, OIB, telefon, e-mail, IBAN, stopa PDV-a i napomena.
+
+---
+## 11. Vizualni uređivač (kao Wix / WordPress), skočni prozori, verzije, statistika
+
+### Objava (jednom)
+1. **Supabase → SQL Editor** → pokrenite `supabase/migrations/005_uredjivac.sql` (nakon 003 i 004). Sigurno je pokrenuti više puta.
+2. Pošaljite promjene na GitHub. **Edge funkcije se NE trebaju ponovno objavljivati** za ovaj dio.
+
+### Što je novo
+- Panel ima bočni izbornik (Nadzorna ploča, Narudžbe, Uredi stranicu, Vina, Skočni prozori, Postavke, Verzije i kopije, Pomoć).
+- **Uredi stranicu**: prava stranica u okviru; tekst se piše izravno na njoj, slike se mijenjaju klikom. Dijelovi se premještaju (povlačenje ili strelice), skrivaju i dodaju (Tekst, Slika i tekst, Velika slika, Galerija, Video). **Sve se sprema samo** (status gore desno).
+- **Vina**: prekidači „Na stranici” i „Na stanju” (vino koje nije na stanju vidi se s oznakom i ne može se naručiti – to provjerava i baza), cijene se spremaju same, redoslijed povlačenjem.
+- **Skočni prozori**: predlošci Akcija / Obavijest / Prazan, datumi od–do, na kojim stranicama, koliko često, pregled.
+- **Postavke**: traka s obaviješću na dnu stranice, trgovina, podaci na potvrdama.
+- **Verzije i kopije**: panel jednom dnevno sam sprema kopiju prije prvih izmjena; ručno spremanje, vraćanje jednim klikom, preuzimanje i vraćanje iz datoteke (.json). Narudžbe se pri vraćanju nikad ne diraju.
+- **Nadzorna ploča**: statistika posjeta (bez kolačića – samo zbroj po danu, stranici, uređaju i izvoru) i prodaje.
+- **Narudžbe**: „Preuzmi narudžbe za Excel” (CSV).
+
+### Besplatni Supabase paket
+- Posjete se ne spremaju pojedinačno nego kao zbroj po danu, pa baza ostaje mala.
+- Slike se pri učitavanju same smanje (najviše 2400 px, WebP). Prostor za datoteke u besplatnom paketu je 1 GB – za video radije koristite YouTube poveznicu nego vlastitu datoteku (najviše 50 MB po videu).
+- Automatskih kopija stranice čuva se najviše 60 (starije se same brišu).
+
+### GDPR – dopuniti odjeljak 9. politike privatnosti (može se u „Uredi stranicu” → Privatnost)
+Novi zapisi u pregledniku posjetitelja, bez osobnih podataka: `va_cms_v1` (zadnje učitane javne izmjene stranice), `va_vis` i `va_src` (sessionStorage – je li ovo novi posjet i odakle je došao, za zbirnu statistiku), `va_bar_zatvoreno` (zatvorena traka s obaviješću), `va_pop_…` (da se skočni prozor ne prikazuje stalno).

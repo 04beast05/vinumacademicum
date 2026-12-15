@@ -91,7 +91,7 @@
   function loadProducts(){
     return sb.from('products').select('*').order('sort_order').then(function(r){ S.products = r.data || []; });
   }
-  function renderAll(){ renderCards(); renderRecent(); renderList(); renderProducts(); }
+  function renderAll(){ renderCards(); renderRecent(); renderList(); renderProducts(); document.dispatchEvent(new CustomEvent('va:orders')); }
 
   $('tabs').addEventListener('click', function(e){
     var b = e.target.closest('button[data-tab]'); if (!b) return;

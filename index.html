@@ -1568,7 +1568,8 @@
         baznaEl.className = 'wine-modal-anchor';
         el.price.parentNode.insertBefore(baznaEl, el.price.nextSibling);
       }
-      baznaEl.textContent = bazna && !bazna.hidden ? bazna.textContent.trim() : '';
+      var stanje = kartica.querySelector('.va-stock');
+      baznaEl.textContent = (bazna && !bazna.hidden ? bazna.textContent.trim() : '') + (stanje ? (bazna && !bazna.hidden ? ' · ' : '') + stanje.textContent.trim() : '');
 
 
       /* Badgeovi */

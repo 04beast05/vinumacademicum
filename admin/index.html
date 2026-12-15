@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="admin.css">
 <link rel="stylesheet" href="admin-cms.css">
+<link rel="stylesheet" href="admin-wp.css">
 </head>
 <body>
 
@@ -44,21 +45,26 @@
     <div class="brand"><img class="logo" src="assets/img/va.png" alt="Vinum Academicum"><span>Administracija</span></div>
     <button class="burger" id="bBurger" type="button" aria-label="Izbornik" aria-expanded="false" aria-controls="tabs"><span></span><span></span><span></span></button>
     <nav class="tabs" id="tabs">
-      <button data-tab="pregled" class="is-on">Pregled</button>
-      <button data-tab="narudzbe">Narudžbe</button>
-      <button data-tab="cijene">Vina i cijene</button>
-      <button data-tab="sadrzaj">Tekstovi i slike</button>
-      <button data-tab="dijelovi">Uključi / isključi</button>
+      <button data-tab="pregled" class="is-on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Nadzorna ploča</span></button>
+      <button data-tab="narudzbe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Narudžbe</span></button>
+      <button data-tab="sadrzaj"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Uredi stranicu</span></button>
+      <button data-tab="cijene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v4l-2 3v10a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V10l-2-3V3M8 13h8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Vina</span></button>
+      <button data-tab="popups"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 9h18M7 7h.01M10 7h.01" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Skočni prozori</span></button>
+      <button data-tab="dijelovi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Postavke</span></button>
+      <button data-tab="verzije"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Verzije i kopije</span></button>
+      <button data-tab="pomoc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Pomoć</span></button>
+      <a class="tab-site" href="../index.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Otvori web-stranicu</span></a>
     </nav>
     <div class="who"><span id="whoEmail"></span><button class="link" id="bLogout">Odjava</button></div>
   </header>
 
   <main class="wrap">
     <section id="tPregled" data-panel="pregled">
-      <h1>Pregled</h1>
+      <h1>Nadzorna ploča</h1>
       <div class="cards" id="cards"></div>
       <h2>Najnovije narudžbe</h2>
       <div id="recent"></div>
+      <div id="statsHost"></div>
     </section>
 
     <section id="tNarudzbe" data-panel="narudzbe" hidden>
@@ -74,21 +80,41 @@
     </section>
 
     <section id="tCijene" data-panel="cijene" hidden>
-      <h1>Vina i cijene</h1>
+      <h1>Vina</h1>
       <p class="hint">Ovdje mijenjate cijene, bazne cijene, opise i slike vina te dodajete nova vina. Cijene vrijede za nove narudžbe i odmah se prikazuju na stranici i u košarici. Već zaprimljene narudžbe zadržavaju cijene iz trenutka narudžbe.</p>
       <div id="vinaHost"><div class="loading">Učitavanje…</div></div>
     </section>
 
     <section id="tSadrzaj" data-panel="sadrzaj" hidden>
-      <h1>Tekstovi i slike</h1>
-      <p class="hint">Odaberite stranicu, zatim otvorite dio stranice koji želite promijeniti. Upišite novi tekst ili odaberite novu sliku i kliknite <b>Spremi</b>. Promjena je na stranici odmah. Ako pogriješite, kliknite <b>Vrati izvorno</b> ili <b>Povijest</b>.</p>
-      <div id="sadrzajHost"><div class="loading">Učitavanje…</div></div>
+      <div id="editorHost"></div>
+      <div id="listWrap" hidden>
+        <div class="row-end" style="justify-content:space-between;margin:0 0 10px"><h1 style="margin:0">Popis svih tekstova i slika</h1><button class="btn ghost big" type="button" id="listBack">← Natrag na uređivač</button></div>
+        <p class="hint">Ovdje su na jednom mjestu svi tekstovi, uključujući i one koji se na stranici ne vide odmah (naslov u kartici preglednika, provjera punoljetnosti, tekst u praznim poljima obrasca). Izmjene se spremaju same.</p>
+        <div id="sadrzajHost"></div>
+      </div>
+    </section>
+
+    <section id="tPopups" data-panel="popups" hidden>
+      <h1>Skočni prozori</h1>
+      <p class="hint">Prozor koji iskoči posjetitelju – npr. akcija s velikim popustom, obavijest o radnom vremenu ili događaju. Posjetitelj vidi najviše jedan prozor po posjetu.</p>
+      <div id="popupsHost"><div class="loading">Učitavanje…</div></div>
     </section>
 
     <section id="tDijelovi" data-panel="dijelovi" hidden>
-      <h1>Uključi / isključi dijelove stranice</h1>
-      <p class="hint">Sakriveni dio se ne briše – samo se ne prikazuje posjetiteljima. U bilo kojem trenutku ga možete ponovno uključiti.</p>
+      <h1>Postavke</h1>
+      <p class="hint">Trgovina, traka s obaviješću, podaci na potvrdama i uključivanje dijelova stranice. Sve se sprema samo.</p>
       <div id="dijeloviHost"><div class="loading">Učitavanje…</div></div>
+    </section>
+
+    <section id="tVerzije" data-panel="verzije" hidden>
+      <h1>Verzije i sigurnosne kopije</h1>
+      <p class="hint">Panel sam sprema kopiju cijele stranice jednom dnevno, prije prvih izmjena tog dana. Ako nešto pođe po zlu, ovdje stranicu jednim klikom vraćate kakva je bila. Narudžbe se pri vraćanju nikad ne diraju.</p>
+      <div id="verzijeHost"><div class="loading">Učitavanje…</div></div>
+    </section>
+
+    <section id="tPomoc" data-panel="pomoc" hidden>
+      <h1>Pomoć</h1>
+      <div id="pomocHost"></div>
     </section>
   </main>
 </div>
@@ -111,6 +137,9 @@
 <script src="admin.js"></script>
 <script src="admin-cms.js"></script>
 <script src="admin-orders.js"></script>
+<script src="../assets/cms-popup.js"></script>
+<script src="admin-editor.js"></script>
+<script src="admin-extra.js"></script>
 <script>
 (function(){
   var top=document.querySelector('.top'), b=document.getElementById('bBurger');
