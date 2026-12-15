@@ -3,40 +3,41 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vinum Academicum</title>
+<title data-va="index.meta.1">Vinum Academicum</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,300&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/kosarica.css">
 <link rel="stylesheet" href="assets/sekcije.css">
+<script src="assets/cms.js"></script>
 </head>
 <body>
 
   <!-- ---------- PROVJERA PUNOLJETNOSTI ---------- -->
-  <div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Provjera punoljetnosti">
+  <div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Provjera punoljetnosti" data-va-region="g.age">
     <div class="age-gate-inner">
-      <img class="age-gate-logo" src="assets/img/vinumlogobijeli.svg" alt="Vinum Academicum">
-      <h2 class="age-gate-title">Unesite datum rođenja</h2>
-      <p class="age-gate-text">Ova stranica sadrži informacije o alkoholnim proizvodima te je namijenjena isključivo osobama starijim od 18 godina.</p>
+      <img class="age-gate-logo" src="assets/img/vinumlogobijeli.svg" alt="Vinum Academicum" data-va-img="g.logo">
+      <h2 class="age-gate-title" data-va="g.age.unesite-datum-ro-enja">Unesite datum rođenja</h2>
+      <p class="age-gate-text" data-va="g.age.ova-stranica-sadrzi-informacije-o-al">Ova stranica sadrži informacije o alkoholnim proizvodima te je namijenjena isključivo osobama starijim od 18 godina.</p>
       <form class="age-gate-form" id="ageGateForm" novalidate autocomplete="off">
         <div class="age-gate-fields">
-          <label class="age-gate-field"><span>Dan</span><input type="text" id="ageDay" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="DD" aria-label="Dan rođenja"></label>
-          <label class="age-gate-field"><span>Mjesec</span><input type="text" id="ageMonth" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="MM" aria-label="Mjesec rođenja"></label>
-          <label class="age-gate-field age-gate-field--year"><span>Godina</span><input type="text" id="ageYear" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="GGGG" aria-label="Godina rođenja"></label>
+          <label class="age-gate-field"><span data-va="g.age.dan">Dan</span><input type="text" id="ageDay" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="DD" aria-label="Dan rođenja" data-va-ph="g.age.dd"></label>
+          <label class="age-gate-field"><span data-va="g.age.mjesec">Mjesec</span><input type="text" id="ageMonth" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="MM" aria-label="Mjesec rođenja" data-va-ph="g.age.mm"></label>
+          <label class="age-gate-field age-gate-field--year"><span data-va="g.age.godina">Godina</span><input type="text" id="ageYear" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="GGGG" aria-label="Godina rođenja" data-va-ph="g.age.gggg"></label>
         </div>
         <p class="age-gate-error" id="ageGateError" role="alert" aria-live="polite"></p>
         <div class="age-gate-actions">
-          <button type="submit" class="btn btn-light age-gate-btn" id="ageGateSubmit">Nastavi</button>
+          <button type="submit" class="btn btn-light age-gate-btn" id="ageGateSubmit" data-va="g.age.nastavi">Nastavi</button>
         </div>
       </form>
-      <p class="age-gate-note">Zabranjeno konzumiranje alkohola mlađima od 18 godina. Konzumirajte odgovorno.</p>
+      <p class="age-gate-note" data-va="g.age.zabranjeno-konzumiranje-alkohola-mla">Zabranjeno konzumiranje alkohola mlađima od 18 godina. Konzumirajte odgovorno.</p>
     </div>
   </div>
-  <div class="age-gate-blocked" id="ageGateBlocked" aria-hidden="true">
+  <div class="age-gate-blocked" id="ageGateBlocked" aria-hidden="true" data-va-region="g.age">
     <div class="age-gate-blocked-inner">
-      <p>Nažalost, sadržaj ove stranice namijenjen je isključivo osobama starijim od 18 godina.</p>
-      <a href="https://www.google.com/" class="btn btn-light age-gate-btn">Napusti stranicu</a>
+      <p data-va="g.age.nazalost-sadrzaj-ove-stranice-namije">Nažalost, sadržaj ove stranice namijenjen je isključivo osobama starijim od 18 godina.</p>
+      <a href="https://www.google.com/" class="btn btn-light age-gate-btn" data-va="g.age.napusti-stranicu" data-va-link>Napusti stranicu</a>
     </div>
   </div>
   <script>
@@ -130,15 +131,15 @@
     })();
   </script>
 
-  <nav class="navbar">
+  <nav class="navbar" data-va-region="g.nav">
     <a href="index.html" class="nav-logo" aria-label="Vinum Academicum">
-      <img src="assets/img/vinumlogobijeli.svg" alt="Vinum Academicum">
+      <img src="assets/img/vinumlogobijeli.svg" alt="Vinum Academicum" data-va-img="g.logo">
     </a>
     <div class="nav-right">
       <ul class="nav-links">
-        <li><a href="#nasa-prica">Naša priča</a></li>
-        <li><a href="#terroir">Terroir</a></li>
-        <li><a href="#kolekcija-vina">Kolekcija vina</a></li>
+        <li><a href="#nasa-prica" data-va="g.nav.nasa-prica">Naša priča</a></li>
+        <li><a href="#terroir" data-va="g.nav.terroir">Terroir</a></li>
+        <li><a href="#kolekcija-vina" data-va="g.nav.kolekcija-vina">Kolekcija vina</a></li>
       </ul>
       <div class="menu-icon" id="menuToggle" aria-label="Meni" aria-expanded="false" role="button" tabindex="0">
         <span></span>
@@ -148,37 +149,37 @@
     </div>
   </nav>
 
-  <div class="site-menu" id="siteMenu" aria-hidden="true">
+  <div class="site-menu" id="siteMenu" aria-hidden="true" data-va-region="g.menu">
     <div class="site-menu-overlay" data-menu-close></div>
     <div class="site-menu-panel">
       <nav class="site-menu-links">
-        <a href="#nasa-prica" data-menu-close>Naša priča</a>
-        <a href="#podrum" data-menu-close>Tajna našeg podruma</a>
-        <a href="#terroir" data-menu-close>Terroir</a>
-        <a href="#kolekcija-vina" data-menu-close>Kolekcija vina</a>
-        <a href="#rudinske-glave" data-menu-close>Rudinske glave</a>
-        <a href="#posjetite-vinariju" data-menu-close>Posjetite vinariju</a>
-        <a href="kosarica.html" data-menu-close>Košarica</a>
-        <a href="kontakt.html" data-menu-close>Kontakt</a>
+        <a href="#nasa-prica" data-menu-close data-va="g.menu.nasa-prica">Naša priča</a>
+        <a href="#podrum" data-menu-close data-va="g.menu.tajna-naseg-podruma">Tajna našeg podruma</a>
+        <a href="#terroir" data-menu-close data-va="g.menu.terroir">Terroir</a>
+        <a href="#kolekcija-vina" data-menu-close data-va="g.menu.kolekcija-vina">Kolekcija vina</a>
+        <a href="#rudinske-glave" data-menu-close data-va="g.menu.rudinske-glave">Rudinske glave</a>
+        <a href="#posjetite-vinariju" data-menu-close data-va="g.menu.posjetite-vinariju">Posjetite vinariju</a>
+        <a href="kosarica.html" data-menu-close data-va="g.menu.kosarica">Košarica</a>
+        <a href="kontakt.html" data-menu-close data-va="g.menu.kontakt">Kontakt</a>
       </nav>
     </div>
   </div>
 
-  <section class="hero">
+  <section class="hero" data-va-section="index.hero">
     <div class="hero-photo" id="heroSlider" aria-hidden="true">
       <!-- Slajder: svaki .hero-slide moze biti slika ILI video, radi isto na
            mobitelu i desktopu. Za dodavanje novog slajda kopiraj jedan od
            blokova ispod (s <img> ili s <video>) i dodaj ga na kraj popisa. -->
       <div class="hero-slide is-active">
-        <img src="assets/img/pocetnaslika1.jpg" alt="Vinogradi Vinum Academicuma">
+        <img src="assets/img/pocetnaslika1.jpg" alt="Vinogradi Vinum Academicuma" data-va-img="index.hero.img1">
       </div>
       <div class="hero-slide">
-        <video autoplay muted loop playsinline>
+        <video autoplay muted loop playsinline data-va-video="index.hero.video1">
           <source src="assets/img/video/terroir-pozadina.mp4" type="video/mp4">
         </video>
       </div>
       <div class="hero-slide">
-        <img src="assets/img/prica1.jpg" alt="Podrum Vinum Academicuma">
+        <img src="assets/img/prica1.jpg" alt="Podrum Vinum Academicuma" data-va-img="index.hero.img2">
       </div>
     </div>
     <div class="hero-slider-dots" id="heroSliderDots" aria-hidden="true"></div>
@@ -191,27 +192,27 @@
     </div>
     <div class="hero-inner">
       <div class="hero-copy">
-        <h1>Spoj bogate<br class="mobile-break"> tradicije i enologije</h1>
-        <p>Vinum Academicum su akademska vina Zlatne doline, nastala u vinogradima površina preko 8 hektara na obroncima Papuka, u srcu kutjevačkog vinogorja. Spoj znanja, iskustva i vinogradarske tradicije pretočen je u vina koja odražavaju karakter ovog kraja.
+        <h1 data-va="index.hero.1">Spoj bogate<br class="mobile-break"> tradicije i enologije</h1>
+        <p data-va="index.hero.2">Vinum Academicum su akademska vina Zlatne doline, nastala u vinogradima površina preko 8 hektara na obroncima Papuka, u srcu kutjevačkog vinogorja. Spoj znanja, iskustva i vinogradarske tradicije pretočen je u vina koja odražavaju karakter ovog kraja.
         </p>
       </div>
       <div class="hero-actions">
-        <a href="#" class="btn btn-light">O nama</a>
-        <a href="#" class="btn btn-outline">Posjetite nas</a>
+        <a href="#" class="btn btn-light" data-va="index.hero.3">O nama</a>
+        <a href="#" class="btn btn-outline" data-va="index.hero.4">Posjetite nas</a>
       </div>
     </div>
 
     <!-- mobilna verzija hero sekcije: veliki logo u sredini i tri poveznice pri dnu -->
     <div class="hero-mobile">
       <div class="hero-mobile-logo">
-        <img class="hero-logo-obris" src="assets/img/vinumlogobijeli.svg" alt="" aria-hidden="true">
-        <img class="hero-logo-ispuna" src="assets/img/vinumlogobijeli.svg" alt="Vinum Academicum">
+        <img class="hero-logo-obris" src="assets/img/vinumlogobijeli.svg" alt="" aria-hidden="true" data-va-img="g.logo">
+        <img class="hero-logo-ispuna" src="assets/img/vinumlogobijeli.svg" alt="Vinum Academicum" data-va-img="g.logo">
   </section>
 
-  <section class="wines" id="kolekcija-vina">
+  <section class="wines" id="kolekcija-vina" data-va-section="index.kolekcija-vina">
     <div class="wines-container">
       <div class="wines-header">
-        <h2>Vina za trenutke <br> koji se pamte</h2>
+        <h2 data-va="index.kolekcija-vina.1">Vina za trenutke <br> koji se pamte</h2>
         <div class="scroll-indicator"><span class="scroll-fill"></span></div>
       </div>
 
@@ -222,75 +223,89 @@
         </div>
 
         <div class="wines-row" id="winesRow">
-          <div class="wine-card">
+          <div class="wine-card" data-product-id="grasevina">
             <div class="wine-img-box"><img src="assets/img/wines_bottle_images/b1_grasevina.png" alt="Graševina"></div>
             <p class="wine-name">Graševina</p>
             <p class="wine-price">6,80 €</p><!-- npr. 12,00 € -->
+            <p class="wine-anchor">Bazna cijena (10. 9. 2026.): 6,80 €</p>
       </div>
-          <div class="wine-card">
+          <div class="wine-card" data-product-id="kumovo-pinot-sivi">
             <div class="wine-img-box"><img src="assets/img/wines_bottle_images/b2_kumovo.png" alt="Kumovo Pinot Sivi"></div>
             <p class="wine-name">Kumovo Pinot Sivi</p>
             <p class="wine-price">4,00 €</p><!-- npr. 12,00 € -->
+            <p class="wine-anchor">Bazna cijena (10. 9. 2026.): 4,00 €</p>
       </div>
-          <div class="wine-card">
+          <div class="wine-card" data-product-id="dolce-aurea">
             <div class="wine-img-box"><img src="assets/img/wines_bottle_images/b10_dolce_aurea.png" alt="Dolce Aurea"></div>
             <p class="wine-name">Dolce Aurea</p>
             <p class="wine-price">6,00 €</p><!-- npr. 12,00 € -->
+            <p class="wine-anchor">Bazna cijena (10. 9. 2026.): 6,00 €</p>
       </div>
-          <div class="wine-card">
+          <div class="wine-card" data-product-id="grasevina-academia">
             <div class="wine-img-box"><img src="assets/img/wines_bottle_images/b11_grasevina_academia.png" alt="Graševina Academia"></div>
             <p class="wine-name">Graševina Academia</p>
             <p class="wine-price">6,80 €</p><!-- npr. 12,00 € -->
+            <p class="wine-anchor">Bazna cijena (10. 9. 2026.): 6,80 €</p>
       </div>
-          <div class="wine-card">
+          <div class="wine-card" data-product-id="sauvignon">
             <div class="wine-img-box"><img src="assets/img/wines_bottle_images/b12_sauvignon.png" alt="Sauvignon"></div>
             <p class="wine-name">Sauvignon</p>
             <p class="wine-price">6,00 €</p><!-- npr. 12,00 € -->
+            <p class="wine-anchor">Bazna cijena (10. 9. 2026.): 6,00 €</p>
       </div>
-          <div class="wine-card">
+          <div class="wine-card" data-product-id="rudina">
             <div class="wine-img-box"><img src="assets/img/wines_bottle_images/b8_rudina.png" alt="Rudina" class="wine-big"></div>
             <p class="wine-name">Rudina</p>
             <p class="wine-price">3,90 €</p><!-- npr. 12,00 € -->
+            <p class="wine-anchor">Bazna cijena (10. 9. 2026.): 3,90 €</p>
       </div>
-          <div class="wine-card">
+          <div class="wine-card" data-product-id="merlot">
             <div class="wine-img-box"><img src="assets/img/wines_bottle_images/c3_merlot.png" alt="Merlot"></div>
             <p class="wine-name">Merlot</p>
             <p class="wine-price">5,50 €</p><!-- npr. 12,00 € -->
+            <p class="wine-anchor">Bazna cijena (10. 9. 2026.): 5,50 €</p>
       </div>
-          <div class="wine-card">
+          <div class="wine-card" data-product-id="cabernet-sauvignon">
             <div class="wine-img-box"><img src="assets/img/wines_bottle_images/c4_cabernet sauvignon crno.png" alt="Cabernet Sauvignon"></div>
             <p class="wine-name">Cabernet Sauvignon</p>
             <p class="wine-price">6,50 €</p><!-- npr. 12,00 € -->
+            <p class="wine-anchor">Bazna cijena (10. 9. 2026.): 6,50 €</p>
       </div>
-          <div class="wine-card">
+          <div class="wine-card" data-product-id="pinot-crni">
             <div class="wine-img-box"><img src="assets/img/wines_bottle_images/c6_pinot crni obicni crno.png" alt="Pinot Crni"></div>
             <p class="wine-name">Pinot Crni</p>
             <p class="wine-price">5,50 €</p><!-- npr. 12,00 € -->
+            <p class="wine-anchor">Bazna cijena (10. 9. 2026.): 5,50 €</p>
       </div>
-          <div class="wine-card">
+          <div class="wine-card" data-product-id="syrah">
             <div class="wine-img-box"><img src="assets/img/wines_bottle_images/c7_syrah crno.png" alt="Syrah"></div>
             <p class="wine-name">Syrah</p>
             <p class="wine-price">5,50 €</p><!-- npr. 12,00 € -->
+            <p class="wine-anchor">Bazna cijena (10. 9. 2026.): 5,50 €</p>
       </div>
-          <div class="wine-card">
+          <div class="wine-card" data-product-id="muskat-zuti">
             <div class="wine-img-box"><img src="assets/img/wines_bottle_images/b14_muskat_zuti.png" alt="Muškat Žuti" class="wine-far wine-nize"></div>
             <p class="wine-name">Muškat Žuti</p>
             <p class="wine-price">6,00 €</p><!-- npr. 12,00 € -->
+            <p class="wine-anchor">Bazna cijena (10. 9. 2026.): 6,00 €</p>
       </div>
-          <div class="wine-card">
+          <div class="wine-card" data-product-id="chardonnay-izborna-berba-prosusenih-bobica">
             <div class="wine-img-box"><img src="assets/img/wines_bottle_images/p5_chardonnay.png" alt="Chardonnay" class="wine-far"></div>
             <p class="wine-name">Chardonnay Izborna Berba Prosušenih Bobica</p>
             <p class="wine-price">26,00 €</p><!-- npr. 12,00 € -->
+            <p class="wine-anchor">Bazna cijena (10. 9. 2026.): 26,00 €</p>
       </div>
-          <div class="wine-card">
+          <div class="wine-card" data-product-id="pinot-crni-izborna-berba">
             <div class="wine-img-box"><img src="assets/img/wines_bottle_images/p13_pinot_crni_izborna_berba crno.png" alt="Pinot Crni Izborna Berba" class="wine-far"></div>
             <p class="wine-name">Pinot Crni Izborna Berba</p>
             <p class="wine-price">9,80 €</p><!-- npr. 12,00 € -->
+            <p class="wine-anchor">Bazna cijena (10. 9. 2026.): 9,80 €</p>
       </div>
-          <div class="wine-card">
+          <div class="wine-card" data-product-id="grasevina-ledeno-vino">
             <div class="wine-img-box"><img src="assets/img/wines_bottle_images/p15_grasevina_ledena.png" alt="Graševina Ledena" class="wine-far"></div>
             <p class="wine-name">Graševina Ledeno Vino</p>
             <p class="wine-price">29,00 €</p><!-- npr. 12,00 € -->
+            <p class="wine-anchor">Bazna cijena (10. 9. 2026.): 29,00 €</p>
       </div>
         </div>
       </div>
@@ -298,169 +313,171 @@
       <div class="scroll-indicator scroll-indicator-mobile"><span class="scroll-fill"></span></div>
 
       <div class="wines-footer">
-        <p class="wines-desc">Zainteresirani za naša vina? Odaberite boce ili kartone (6 boca) i dodajte ih u košaricu, a mi ćemo vam se javiti s ponudom. Manje količine možete preuzeti osobno na FTRR-u u Požegi.</p>
-        <a href="kosarica.html" class="wines-cta">Otvori košaricu</a>
+        <div class="wines-footer-text"><p class="wines-desc" data-va="index.kolekcija-vina.2">Zainteresirani za naša vina? Odaberite boce ili kartone (6 boca) i dodajte ih u košaricu, a mi ćemo vam se javiti s ponudom. Manje količine možete preuzeti osobno na FTRR-u u Požegi.</p>
+          <p class="wines-price-note" data-va-setting="prices_note">Sve cijene su s PDV-om i vrijede od 10. 9. 2026.</p>
+        </div>
+        <a href="kosarica.html" class="wines-cta" data-va="index.kolekcija-vina.3">Otvori košaricu</a>
       </div>
     </div>
   </section>
 
-  <section class="partners" id="partneri" aria-labelledby="partneriNaslov">
+  <section class="partners" id="partneri" aria-labelledby="partneriNaslov" data-va-section="index.partneri">
     <div class="partners-head">
       <div>
-        <span class="va-label">Suradnje</span>
-        <h2 class="va-h2" id="partneriNaslov">Restorani s kojima<br>surađujemo</h2>
+        <span class="va-label" data-va="index.partneri.1">Suradnje</span>
+        <h2 class="va-h2" id="partneriNaslov" data-va="index.partneri.2">Restorani s kojima<br>surađujemo</h2>
       </div>
-      <p>Ponosni smo na suradnju s ugostiteljima koji vina Vinum Academicum poslužuju svojim gostima.</p>
+      <p data-va="index.partneri.3">Ponosni smo na suradnju s ugostiteljima koji vina Vinum Academicum poslužuju svojim gostima.</p>
     </div>
 
     <div class="partners-marquee" id="partnersMarquee">
       <div class="partners-track">
         <!-- Uredite samo ovu listu: zamijenite slike svojim logotipima (assets/img/partneri/).
              Za poveznicu omotajte <img> u <a href="https://..." target="_blank" rel="noopener">…</a>. -->
-        <ul class="partners-list">
-          <li><img src="assets/img/partneri/crna-svinja.png" alt="Restoran 1" loading="lazy"></li>
-          <li><img src="assets/img/partneri/mmlp.png" alt="Restoran 2" loading="lazy"></li>
+        <ul class="partners-list" data-va-list="index.partneri.logo">
+          <li><img src="assets/img/partneri/crna-svinja.png" alt="Restoran 1" loading="lazy" data-va-img="index.partneri.img1"></li>
+          <li><img src="assets/img/partneri/mmlp.png" alt="Restoran 2" loading="lazy" data-va-img="index.partneri.img2"></li>
         </ul>
       </div>
     </div>
   </section>
 
-  <section class="cellar" id="podrum">
+  <section class="cellar" id="podrum" data-va-bg="index.podrum.bg1" data-va-section="index.podrum">
     <div class="cellar-content">
-      <h2>VINSKI PODRUM</h2>
-      <p>Nakon berbe, svaki vinski put nastavlja se u podrumu. Ovdje se vino razvija polako, uz pažljivo praćenje i uvjete koji omogućuju da pokaže svoj puni karakter.</p>
-      <a href="https://vinum.academicum360.virtual360studio.hr/" target="_blank" rel="noopener" class="btn btn-light">Virtualna šetnja</a>
+      <h2 data-va="index.podrum.1">VINSKI PODRUM</h2>
+      <p data-va="index.podrum.2">Nakon berbe, svaki vinski put nastavlja se u podrumu. Ovdje se vino razvija polako, uz pažljivo praćenje i uvjete koji omogućuju da pokaže svoj puni karakter.</p>
+      <a href="https://vinum.academicum360.virtual360studio.hr/" target="_blank" rel="noopener" class="btn btn-light" data-va="index.podrum.3" data-va-link>Virtualna šetnja</a>
     </div>
   </section>
 
-  <section class="about" id="nasa-prica">
+  <section class="about" id="nasa-prica" data-va-section="index.nasa-prica">
     <div class="about-inner">
 
       <article class="about-chapter">
         <div class="about-copy">
-          <span class="va-label">Naša priča</span>
-          <h2 class="va-h2">Od vizije podno Papuka do prepoznatljivog vinskog potpisa</h2>
-          <p>Vinum Academium nastaje 2004. godine iz želje da se bogato znanje o vinogradarstvu spoji s neukroćenom ljepotom i potencijalom slavonskog podneblja.</p>
-          <p>Ono što je započelo kao odvažna vizija na osunčanim padinama podno Papuka, kroz godine neumornog i predanog rada izraslo je u prepoznatljivu vinariju u kojoj se tradicija ne samo čuva, nego i nadograđuje. Svaki korak u našem razvoju bio je vođen poštovanjem prema zavičaju i željom da stvorimo vina koja će ponosno predstavljati svoj kraj na svakom stolu.</p>
+          <span class="va-label" data-va="index.nasa-prica.1">Naša priča</span>
+          <h2 class="va-h2" data-va="index.nasa-prica.2">Od vizije podno Papuka do prepoznatljivog vinskog potpisa</h2>
+          <p data-va="index.nasa-prica.3">Vinum Academium nastaje 2004. godine iz želje da se bogato znanje o vinogradarstvu spoji s neukroćenom ljepotom i potencijalom slavonskog podneblja.</p>
+          <p data-va="index.nasa-prica.4">Ono što je započelo kao odvažna vizija na osunčanim padinama podno Papuka, kroz godine neumornog i predanog rada izraslo je u prepoznatljivu vinariju u kojoj se tradicija ne samo čuva, nego i nadograđuje. Svaki korak u našem razvoju bio je vođen poštovanjem prema zavičaju i željom da stvorimo vina koja će ponosno predstavljati svoj kraj na svakom stolu.</p>
           <dl class="about-stats">
-            <div class="about-stat"><dt>2004.</dt><dd>Godina osnutka</dd></div>
-            <div class="about-stat"><dt>8 ha</dt><dd>Površina vinograda</dd></div>
-            <div class="about-stat"><dt>220–240 m</dt><dd>Nadmorska visina</dd></div>
+            <div class="about-stat"><dt data-va="index.nasa-prica.5">2004.</dt><dd data-va="index.nasa-prica.6">Godina osnutka</dd></div>
+            <div class="about-stat"><dt data-va="index.nasa-prica.7">8 ha</dt><dd data-va="index.nasa-prica.8">Površina vinograda</dd></div>
+            <div class="about-stat"><dt data-va="index.nasa-prica.9">220–240 m</dt><dd data-va="index.nasa-prica.10">Nadmorska visina</dd></div>
           </dl>
         </div>
-        <div class="about-media"><img src="assets/img/prica3.jpg" alt="Vinogradi Vinum Academicum podno Papuka" loading="lazy"></div>
+        <div class="about-media"><img src="assets/img/prica3.jpg" alt="Vinogradi Vinum Academicum podno Papuka" loading="lazy" data-va-img="index.nasa-prica.img1"></div>
       </article>
 
       <article class="about-chapter about-chapter--reverse">
         <div class="about-copy">
-          <span class="va-label">02</span>
-          <h2 class="va-h2">Akademski pristup u savršenoj ravnoteži s prirodnim ritmom</h2>
-          <p>Naša vina nismo stvarali samo za formalne degustacije, već za sve one trenutke radosti koji čine život bogatijim. Bilo da se radi o velikim životnim slavljima, obiteljskim okupljanjima ili spontanom nazdravljanju s dragim prijateljima, želja nam je da u svakom gutljaju osjetite emociju i strast ugrađenu u njezino stvaranje.</p>
-          <p>Svaka čaša poziv je na usporavanje i uživanje u sadašnjem trenutku, stvarajući uspomene koje se pamte i kojima se uvijek rado vraćamo.</p>
+          <span class="va-label" data-va="index.nasa-prica.11">02</span>
+          <h2 class="va-h2" data-va="index.nasa-prica.12">Akademski pristup u savršenoj ravnoteži s prirodnim ritmom</h2>
+          <p data-va="index.nasa-prica.13">Naša vina nismo stvarali samo za formalne degustacije, već za sve one trenutke radosti koji čine život bogatijim. Bilo da se radi o velikim životnim slavljima, obiteljskim okupljanjima ili spontanom nazdravljanju s dragim prijateljima, želja nam je da u svakom gutljaju osjetite emociju i strast ugrađenu u njezino stvaranje.</p>
+          <p data-va="index.nasa-prica.14">Svaka čaša poziv je na usporavanje i uživanje u sadašnjem trenutku, stvarajući uspomene koje se pamte i kojima se uvijek rado vraćamo.</p>
         </div>
-        <div class="about-media"><img src="assets/img/prica2.jpg" alt="Vino i trenuci slavlja" loading="lazy"></div>
+        <div class="about-media"><img src="assets/img/prica2.jpg" alt="Vino i trenuci slavlja" loading="lazy" data-va-img="index.nasa-prica.img2"></div>
       </article>
 
       <article class="about-chapter about-chapter--wide">
         <div class="about-copy">
-          <span class="va-label">03</span>
-          <h2 class="va-h2">Trenuci u kojima vino spaja ljude i stvara trajne uspomene</h2>
-          <p>Iza svake boce Vinum Academiuma stoje mjeseci tihog rada, truda i posvećenosti u vinogradu, no naš rad svoju pravu i potpunu svrhu dobiva tek kada se vino utoči u čašu.</p>
-          <p>Zidovi našeg podruma svjedoci su najljepših priča, iskrenih razgovora i toplih susreta.</p>
-          <p>Vjerujemo da vino posjeduje jedinstvenu snagu da okupi ljude za istim stolom, ukloni svakodnevnu žurbu i stvori atmosferu prave slavonske dobrodošlice u kojoj se svaki gost osjeća kao dio naše obitelji.</p>
+          <span class="va-label" data-va="index.nasa-prica.15">03</span>
+          <h2 class="va-h2" data-va="index.nasa-prica.16">Trenuci u kojima vino spaja ljude i stvara trajne uspomene</h2>
+          <p data-va="index.nasa-prica.17">Iza svake boce Vinum Academiuma stoje mjeseci tihog rada, truda i posvećenosti u vinogradu, no naš rad svoju pravu i potpunu svrhu dobiva tek kada se vino utoči u čašu.</p>
+          <p data-va="index.nasa-prica.18">Zidovi našeg podruma svjedoci su najljepših priča, iskrenih razgovora i toplih susreta.</p>
+          <p data-va="index.nasa-prica.19">Vjerujemo da vino posjeduje jedinstvenu snagu da okupi ljude za istim stolom, ukloni svakodnevnu žurbu i stvori atmosferu prave slavonske dobrodošlice u kojoj se svaki gost osjeća kao dio naše obitelji.</p>
         </div>
-        <div class="about-media"><img src="assets/img/prica1.jpg" alt="Podrum Vinum Academicum" loading="lazy"></div>
+        <div class="about-media"><img src="assets/img/prica1.jpg" alt="Podrum Vinum Academicum" loading="lazy" data-va-img="index.nasa-prica.img3"></div>
       </article>
 
     </div>
   </section>
 
-  <section class="terroir-video">
-    <video class="terroir-video-media" autoplay muted loop playsinline>
+  <section class="terroir-video" data-va-section="index.terroir-video">
+    <video class="terroir-video-media" autoplay muted loop playsinline data-va-video="index.terroir-video.video1">
       <source src="assets/img/video/terroir-pozadina.mp4" type="video/mp4">
     </video>
     <div class="terroir-video-overlay"></div>
     <div class="terroir-video-content">
       <div class="terroir-video-text">
-        <span class="terroir-label">Terroir</span>
-        <h2>Plodovi Papuka iz kojih nastaje<br>vrhunsko vino</h2>
+        <span class="terroir-label" data-va="index.terroir-video.1">Terroir</span>
+        <h2 data-va="index.terroir-video.2">Plodovi Papuka iz kojih nastaje<br>vrhunsko vino</h2>
       </div>
-      <a href="#" class="btn btn-light">Više o terroiru</a>
+      <a href="#" class="btn btn-light" data-va="index.terroir-video.3">Više o terroiru</a>
     </div>
   </section>
 
 
-  <section class="terroir-detail" id="terroir">
+  <section class="terroir-detail" id="terroir" data-va-section="index.terroir">
     <div class="terroir-inner">
-      <h2 class="terroir-naslov">Nagib terena, propusno tlo <br class="desktop-break">i južno sunce oblikuju karakter <br class="desktop-break">svake naše berbe</h2>
+      <h2 class="terroir-naslov" data-va="index.terroir.1">Nagib terena, propusno tlo <br class="desktop-break">i južno sunce oblikuju karakter <br class="desktop-break">svake naše berbe</h2>
 
       <div class="terroir-red">
       <div class="terroir-uvod">
-        <p>Geografski položaj i prirodna dinamika terena u Podgorju stvaraju savršene uvjete za uzgoj vinove loze. Izraženi nagib padina osigurava prirodno otjecanje suvišne oborinske vode, čime se korijenski sustav štiti od zadržavanja vlage i potiče da prodire duboko u mineralne slojeve tla.</p>
-        <p>U kombinaciji s pažljivo usmjerenom osunčanošću, gdje je svaki trs tijekom dana izložen optimalnoj količini topline i svjetlosti, grožđe ujednačeno zrije i razvija visoku koncentraciju aromatskih spojeva. Rezultat ovog prirodno uravnoteženog okruženja jest grožđe iznimne čistoće i zrelosti, koje u podrum donosi autentičan pečat našeg položaja.</p>
+        <p data-va="index.terroir.2">Geografski položaj i prirodna dinamika terena u Podgorju stvaraju savršene uvjete za uzgoj vinove loze. Izraženi nagib padina osigurava prirodno otjecanje suvišne oborinske vode, čime se korijenski sustav štiti od zadržavanja vlage i potiče da prodire duboko u mineralne slojeve tla.</p>
+        <p data-va="index.terroir.3">U kombinaciji s pažljivo usmjerenom osunčanošću, gdje je svaki trs tijekom dana izložen optimalnoj količini topline i svjetlosti, grožđe ujednačeno zrije i razvija visoku koncentraciju aromatskih spojeva. Rezultat ovog prirodno uravnoteženog okruženja jest grožđe iznimne čistoće i zrelosti, koje u podrum donosi autentičan pečat našeg položaja.</p>
       </div>
 
-      <a href="#" class="terroir-vise"><span class="terroir-tocka" aria-hidden="true"></span>Pročitaj više o terroiru</a>
+      <a href="#" class="terroir-vise" data-va="index.terroir.4" data-va-rich><span class="terroir-tocka" aria-hidden="true"></span>Pročitaj više o terroiru</a>
       </div>
 
       <div class="terroir-boxes">
         <article class="terroir-box">
           <div class="terroir-box-top">
-            <span class="terroir-box-num">01</span>
+            <span class="terroir-box-num" data-va="index.terroir.5">01</span>
             <span class="terroir-box-dot" aria-hidden="true"></span>
           </div>
           <div class="terroir-box-media">
             <!-- Zamijeni src stvarnom slikom ili gifom -->
-            <img src="assets/img/povrsina.jpg" alt="">
+            <img src="assets/img/povrsina.jpg" alt="" data-va-img="index.terroir.img1">
           </div>
           <div class="terroir-box-text">
-            <h3>Površina</h3>
-            <p>Vinograd obuhvaća 8 hektara pažljivo održavanih nasada na južnim padinama Papuka. Ovakva površina omogućuje potpunu posvećenost detaljima i ručnu berbu.</p>
+            <h3 data-va="index.terroir.6">Površina</h3>
+            <p data-va="index.terroir.7">Vinograd obuhvaća 8 hektara pažljivo održavanih nasada na južnim padinama Papuka. Ovakva površina omogućuje potpunu posvećenost detaljima i ručnu berbu.</p>
           </div>
         </article>
 
         <article class="terroir-box">
           <div class="terroir-box-top">
-            <span class="terroir-box-num">02</span>
+            <span class="terroir-box-num" data-va="index.terroir.8">02</span>
             <span class="terroir-box-dot" aria-hidden="true"></span>
           </div>
           <div class="terroir-box-media">
             <!-- Zamijeni src stvarnom slikom ili gifom -->
-            <img src="assets/img/nadmorska-visina.jpg" alt="">
+            <img src="assets/img/nadmorska-visina.jpg" alt="" data-va-img="index.terroir.img2">
           </div>
           <div class="terroir-box-text">
-            <h3>Nadmorska visina</h3>
-            <p>Položaj se nalazi na idealnoj visini od 220 do 240 metara iznad razine mora. Cjelodnevno sunce i noćno hlađenje s planine čuvaju prirodnu svježinu i kiseline.</p>
+            <h3 data-va="index.terroir.9">Nadmorska visina</h3>
+            <p data-va="index.terroir.10">Položaj se nalazi na idealnoj visini od 220 do 240 metara iznad razine mora. Cjelodnevno sunce i noćno hlađenje s planine čuvaju prirodnu svježinu i kiseline.</p>
           </div>
         </article>
 
         <article class="terroir-box">
           <div class="terroir-box-top">
-            <span class="terroir-box-num">03</span>
+            <span class="terroir-box-num" data-va="index.terroir.11">03</span>
             <span class="terroir-box-dot" aria-hidden="true"></span>
           </div>
           <div class="terroir-box-media">
             <!-- Zamijeni src stvarnom slikom ili gifom -->
-            <img src="assets/img/sastav-tla.jpg" alt="">
+            <img src="assets/img/sastav-tla.jpg" alt="" data-va-img="index.terroir.img3">
           </div>
           <div class="terroir-box-text">
-            <h3>Sastav tla</h3>
-            <p>Tlo se sastoji od specifičnog pseudogleja prožetog bogatim kamenitim skeletom. Duboko korijenje upija minerale iz kamena dajući vinu prepoznatljivu eleganciju.</p>
+            <h3 data-va="index.terroir.12">Sastav tla</h3>
+            <p data-va="index.terroir.13">Tlo se sastoji od specifičnog pseudogleja prožetog bogatim kamenitim skeletom. Duboko korijenje upija minerale iz kamena dajući vinu prepoznatljivu eleganciju.</p>
           </div>
         </article>
 
         <article class="terroir-box">
           <div class="terroir-box-top">
-            <span class="terroir-box-num">04</span>
+            <span class="terroir-box-num" data-va="index.terroir.14">04</span>
             <span class="terroir-box-dot" aria-hidden="true"></span>
           </div>
           <div class="terroir-box-media">
             <!-- Zamijeni src stvarnom slikom ili gifom -->
-            <img src="assets/img/dron_1.png" alt="">
+            <img src="assets/img/dron_1.png" alt="" data-va-img="index.terroir.img4">
           </div>
           <div class="terroir-box-text">
-            <h3>Položaj</h3>
-            <p>Vinogradi su smješteni na točnim koordinatama 45.4447° N, 17.7836° E. Zaštićene južne ekspozicije pružaju savršenu mikroklimu za postupno zrenje grožđa.</p>
+            <h3 data-va="index.terroir.15">Položaj</h3>
+            <p data-va="index.terroir.16">Vinogradi su smješteni na točnim koordinatama 45.4447° N, 17.7836° E. Zaštićene južne ekspozicije pružaju savršenu mikroklimu za postupno zrenje grožđa.</p>
           </div>
         </article>
       </div>
@@ -468,42 +485,42 @@
   </section>
 
 
-  <section class="rudinske-glave" id="rudinske-glave">
+  <section class="rudinske-glave" id="rudinske-glave" data-va-section="index.rudinske-glave">
     <div class="rudinske-glave-content">
       <div class="rudinske-glave-copy">
-        <span class="rudinske-glave-label">Rudinske glave</span>
-        <h2>Kamena lica koja su postala<br class="desktop-break"> simbol naših vina</h2>
-        <a href="https://www.gmp.hr/3d-izlozbe/16-rudinske-glave/56-iskorak-u-buducnost-kamene-konzole-s-lokaliteta-rudina" target="_blank" rel="noopener" class="rudinske-link">Pročitaj više</a>
+        <span class="rudinske-glave-label" data-va="index.rudinske-glave.1">Rudinske glave</span>
+        <h2 data-va="index.rudinske-glave.2">Kamena lica koja su postala<br class="desktop-break"> simbol naših vina</h2>
+        <a href="https://www.gmp.hr/3d-izlozbe/16-rudinske-glave/56-iskorak-u-buducnost-kamene-konzole-s-lokaliteta-rudina" target="_blank" rel="noopener" class="rudinske-link" data-va="index.rudinske-glave.3" data-va-link>Pročitaj više</a>
       </div>
 
-      <div class="rudinske-row" id="rudinskeRow">
-        <div class="rudinska-card"><img src="assets/img/rudine/kprva.png" alt="Kamena konzola, Rudina"></div>
-        <div class="rudinska-card"><img src="assets/img/rudine/kdruga.png" alt="Kamena konzola, Rudina"></div>
-        <div class="rudinska-card"><img src="assets/img/rudine/ktreca.png" alt="Kamena konzola, Rudina"></div>
-        <div class="rudinska-card"><img src="assets/img/rudine/kcetvrta.png" alt="Kamena konzola, Rudina"></div>
-        <div class="rudinska-card"><img src="assets/img/rudine/kpeta.png" alt="Kamena konzola, Rudina"></div>
-        <div class="rudinska-card"><img src="assets/img/rudine/ksesta.png" alt="Kamena konzola, Rudina"></div>
-        <div class="rudinska-card"><img src="assets/img/rudine/ksedma.png" alt="Kamena konzola, Rudina"></div>
-        <div class="rudinska-card"><img src="assets/img/rudine/kosma.png" alt="Kamena konzola, Rudina"></div>
-        <div class="rudinska-card"><img src="assets/img/rudine/kdeveta.png" alt="Kamena konzola, Rudina"></div>
-        <div class="rudinska-card"><img src="assets/img/rudine/kdeseta.png" alt="Kamena konzola, Rudina"></div>
-        <div class="rudinska-card"><img src="assets/img/rudine/kjedanaesta.png" alt="Kamena konzola, Rudina"></div>
-        <div class="rudinska-card"><img src="assets/img/rudine/kdvanaesta.png" alt="Kamena konzola, Rudina"></div>
+      <div class="rudinske-row" id="rudinskeRow" data-va-list="index.rudinske-glave.konzola">
+        <div class="rudinska-card"><img src="assets/img/rudine/kprva.png" alt="Kamena konzola, Rudina" data-va-img="index.rudinske-glave.img1"></div>
+        <div class="rudinska-card"><img src="assets/img/rudine/kdruga.png" alt="Kamena konzola, Rudina" data-va-img="index.rudinske-glave.img2"></div>
+        <div class="rudinska-card"><img src="assets/img/rudine/ktreca.png" alt="Kamena konzola, Rudina" data-va-img="index.rudinske-glave.img3"></div>
+        <div class="rudinska-card"><img src="assets/img/rudine/kcetvrta.png" alt="Kamena konzola, Rudina" data-va-img="index.rudinske-glave.img4"></div>
+        <div class="rudinska-card"><img src="assets/img/rudine/kpeta.png" alt="Kamena konzola, Rudina" data-va-img="index.rudinske-glave.img5"></div>
+        <div class="rudinska-card"><img src="assets/img/rudine/ksesta.png" alt="Kamena konzola, Rudina" data-va-img="index.rudinske-glave.img6"></div>
+        <div class="rudinska-card"><img src="assets/img/rudine/ksedma.png" alt="Kamena konzola, Rudina" data-va-img="index.rudinske-glave.img7"></div>
+        <div class="rudinska-card"><img src="assets/img/rudine/kosma.png" alt="Kamena konzola, Rudina" data-va-img="index.rudinske-glave.img8"></div>
+        <div class="rudinska-card"><img src="assets/img/rudine/kdeveta.png" alt="Kamena konzola, Rudina" data-va-img="index.rudinske-glave.img9"></div>
+        <div class="rudinska-card"><img src="assets/img/rudine/kdeseta.png" alt="Kamena konzola, Rudina" data-va-img="index.rudinske-glave.img10"></div>
+        <div class="rudinska-card"><img src="assets/img/rudine/kjedanaesta.png" alt="Kamena konzola, Rudina" data-va-img="index.rudinske-glave.img11"></div>
+        <div class="rudinska-card"><img src="assets/img/rudine/kdvanaesta.png" alt="Kamena konzola, Rudina" data-va-img="index.rudinske-glave.img12"></div>
       </div>
     </div>
   </section>
 
 
 
-  <section class="final-section" id="posjetite-nas">
+  <section class="final-section" id="posjetite-nas" data-va-section="index.posjetite-nas">
     <div class="final-section-inner">
       <div class="final-section-top">
         <div class="final-section-heading">
-          <h2>@vinumacademicum</h2>
-          <p>Zavirite u atmosferu iz kušaonice, vinskog podruma i među prvima saznajte sve novosti i posebna izdanja.</p>
+          <h2 data-va="index.posjetite-nas.1">@vinumacademicum</h2>
+          <p data-va="index.posjetite-nas.2">Zavirite u atmosferu iz kušaonice, vinskog podruma i među prvima saznajte sve novosti i posebna izdanja.</p>
           <div class="final-socials" aria-label="Društvene mreže">
-            <a href="https://web.facebook.com/p/Vinum-Academicum-61573366985197/?_rdc=1&amp;_rdr" target="_blank" rel="noopener" class="final-social icon-fb" aria-label="Facebook">f</a>
-            <a href="https://www.instagram.com/vinumacademicum/" target="_blank" rel="noopener" class="final-social instagram" aria-label="Instagram">
+            <a href="https://web.facebook.com/p/Vinum-Academicum-61573366985197/?_rdc=1&amp;_rdr" target="_blank" rel="noopener" class="final-social icon-fb" aria-label="Facebook" data-va-href="index.posjetite-nas.link1">f</a>
+            <a href="https://www.instagram.com/vinumacademicum/" target="_blank" rel="noopener" class="final-social instagram" aria-label="Instagram" data-va-href="index.posjetite-nas.link2">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <mask id="ig-mask-final"><rect x="0" y="0" width="24" height="24" fill="#fff"/><circle cx="12" cy="12" r="4" fill="#000"/><circle cx="17.3" cy="6.7" r="1.2" fill="#000"/></mask>
                 <rect x="2" y="2" width="20" height="20" rx="6" fill="currentColor" mask="url(#ig-mask-final)"/>
@@ -516,87 +533,87 @@
 
       <div class="final-fotke">
         <div class="final-fotke-red">
-          <div class="final-fotka"><img src="assets/img/social1.jpg" alt="Vinum Academicum na društvenim mrežama"></div>
-          <div class="final-fotka"><img src="assets/img/social2.jpg" alt="Vinum Academicum na društvenim mrežama"></div>
-          <div class="final-fotka"><img src="assets/img/social3.jpg" alt="Vinum Academicum na društvenim mrežama"></div>
-          <div class="final-fotka"><img src="assets/img/social4.jpg" alt="Vinum Academicum na društvenim mrežama"></div>
-          <div class="final-fotka"><img src="assets/img/social5.jpg" alt="Vinum Academicum na društvenim mrežama"></div>
-          <div class="final-fotka"><img src="assets/img/social6.jpg" alt="Vinum Academicum na društvenim mrežama"></div>
-          <div class="final-fotka"><img src="assets/img/social7.jpg" alt="Vinum Academicum na društvenim mrežama"></div>
-          <div class="final-fotka"><img src="assets/img/social8.jpg" alt="Vinum Academicum na društvenim mrežama"></div>
-          <div class="final-fotka"><img src="assets/img/social9.jpg" alt="Vinum Academicum na društvenim mrežama"></div>
+          <div class="final-fotka"><img src="assets/img/social1.jpg" alt="Vinum Academicum na društvenim mrežama" data-va-img="index.posjetite-nas.img1"></div>
+          <div class="final-fotka"><img src="assets/img/social2.jpg" alt="Vinum Academicum na društvenim mrežama" data-va-img="index.posjetite-nas.img2"></div>
+          <div class="final-fotka"><img src="assets/img/social3.jpg" alt="Vinum Academicum na društvenim mrežama" data-va-img="index.posjetite-nas.img3"></div>
+          <div class="final-fotka"><img src="assets/img/social4.jpg" alt="Vinum Academicum na društvenim mrežama" data-va-img="index.posjetite-nas.img4"></div>
+          <div class="final-fotka"><img src="assets/img/social5.jpg" alt="Vinum Academicum na društvenim mrežama" data-va-img="index.posjetite-nas.img5"></div>
+          <div class="final-fotka"><img src="assets/img/social6.jpg" alt="Vinum Academicum na društvenim mrežama" data-va-img="index.posjetite-nas.img6"></div>
+          <div class="final-fotka"><img src="assets/img/social7.jpg" alt="Vinum Academicum na društvenim mrežama" data-va-img="index.posjetite-nas.img7"></div>
+          <div class="final-fotka"><img src="assets/img/social8.jpg" alt="Vinum Academicum na društvenim mrežama" data-va-img="index.posjetite-nas.img8"></div>
+          <div class="final-fotka"><img src="assets/img/social9.jpg" alt="Vinum Academicum na društvenim mrežama" data-va-img="index.posjetite-nas.img9"></div>
           <!-- ista devetorka jos jednom, da se vrtnja spaja bez skoka -->
-          <div class="final-fotka je-kopija" aria-hidden="true"><img src="assets/img/social1.jpg" alt=""></div>
-          <div class="final-fotka je-kopija" aria-hidden="true"><img src="assets/img/social2.jpg" alt=""></div>
-          <div class="final-fotka je-kopija" aria-hidden="true"><img src="assets/img/social3.jpg" alt=""></div>
-          <div class="final-fotka je-kopija" aria-hidden="true"><img src="assets/img/social4.jpg" alt=""></div>
-          <div class="final-fotka je-kopija" aria-hidden="true"><img src="assets/img/social5.jpg" alt=""></div>
-          <div class="final-fotka je-kopija" aria-hidden="true"><img src="assets/img/social6.jpg" alt=""></div>
-          <div class="final-fotka je-kopija" aria-hidden="true"><img src="assets/img/social7.jpg" alt=""></div>
-          <div class="final-fotka je-kopija" aria-hidden="true"><img src="assets/img/social8.jpg" alt=""></div>
-          <div class="final-fotka je-kopija" aria-hidden="true"><img src="assets/img/social9.jpg" alt=""></div>
+          <div class="final-fotka je-kopija" aria-hidden="true"><img src="assets/img/social1.jpg" alt="" data-va-img="index.posjetite-nas.img1"></div>
+          <div class="final-fotka je-kopija" aria-hidden="true"><img src="assets/img/social2.jpg" alt="" data-va-img="index.posjetite-nas.img2"></div>
+          <div class="final-fotka je-kopija" aria-hidden="true"><img src="assets/img/social3.jpg" alt="" data-va-img="index.posjetite-nas.img3"></div>
+          <div class="final-fotka je-kopija" aria-hidden="true"><img src="assets/img/social4.jpg" alt="" data-va-img="index.posjetite-nas.img4"></div>
+          <div class="final-fotka je-kopija" aria-hidden="true"><img src="assets/img/social5.jpg" alt="" data-va-img="index.posjetite-nas.img5"></div>
+          <div class="final-fotka je-kopija" aria-hidden="true"><img src="assets/img/social6.jpg" alt="" data-va-img="index.posjetite-nas.img6"></div>
+          <div class="final-fotka je-kopija" aria-hidden="true"><img src="assets/img/social7.jpg" alt="" data-va-img="index.posjetite-nas.img7"></div>
+          <div class="final-fotka je-kopija" aria-hidden="true"><img src="assets/img/social8.jpg" alt="" data-va-img="index.posjetite-nas.img8"></div>
+          <div class="final-fotka je-kopija" aria-hidden="true"><img src="assets/img/social9.jpg" alt="" data-va-img="index.posjetite-nas.img9"></div>
         </div>
       </div>
     </div>
   </section>
 
 
-  <section class="posjet" id="posjetite-vinariju">
-    <video class="posjet-video" autoplay muted loop playsinline aria-hidden="true">
+  <section class="posjet" id="posjetite-vinariju" data-va-section="index.posjetite-vinariju">
+    <video class="posjet-video" autoplay muted loop playsinline aria-hidden="true" data-va-video="index.posjetite-vinariju.video1">
       <source src="assets/img/video/posjetite vinariju.mp4" type="video/mp4">
     </video>
     <div class="posjet-content">
-      <span class="posjet-label">Posjetite nas</span>
-      <h2>Doživite čari naših vina i<br class="desktop-break"> vinarije uživo</h2>
-      <a href="kontakt.html" class="btn btn-light">Saznaj više</a>
+      <span class="posjet-label" data-va="index.posjetite-vinariju.1">Posjetite nas</span>
+      <h2 data-va="index.posjetite-vinariju.2">Doživite čari naših vina i<br class="desktop-break"> vinarije uživo</h2>
+      <a href="kontakt.html" class="btn btn-light" data-va="index.posjetite-vinariju.3">Saznaj više</a>
     </div>
   </section>
 
-  <footer class="site-footer">
+  <footer class="site-footer" data-va-region="g.footer">
     <div class="site-footer-main">
       <div class="site-footer-inner">
         <a href="index.html" class="footer-logo" aria-label="Vinum Academicum">
-          <img src="assets/img/vinumlogobijeli.svg" alt="Vinum Academicum">
+          <img src="assets/img/vinumlogobijeli.svg" alt="Vinum Academicum" data-va-img="g.logo">
         </a>
-        <p class="site-footer-tagline">Vina rođena na obroncima Papuka, stvorena strpljenjem, s poštovanjem prema zavičaju i vremenu.</p>
+        <p class="site-footer-tagline" data-va="g.footer.vina-ro-ena-na-obroncima-papuka-stvo">Vina rođena na obroncima Papuka, stvorena strpljenjem, s poštovanjem prema zavičaju i vremenu.</p>
 
         <nav class="footer-nav">
-          <a href="#nasa-prica">Naša priča</a>
-          <a href="#terroir">Terroir</a>
-          <a href="#kolekcija-vina">Kolekcija vina</a>
-          <a href="#rudinske-glave">Rudinske glave</a>
-          <a href="kosarica.html">Košarica</a>
-          <a href="kontakt.html">Kontakt</a>
-          <a href="gdpr.html">Privatnost</a>
+          <a href="#nasa-prica" data-va="g.footer.nasa-prica">Naša priča</a>
+          <a href="#terroir" data-va="g.footer.terroir">Terroir</a>
+          <a href="#kolekcija-vina" data-va="g.footer.kolekcija-vina">Kolekcija vina</a>
+          <a href="#rudinske-glave" data-va="g.footer.rudinske-glave">Rudinske glave</a>
+          <a href="kosarica.html" data-va="g.footer.kosarica">Košarica</a>
+          <a href="kontakt.html" data-va="g.footer.kontakt">Kontakt</a>
+          <a href="gdpr.html" data-va="g.footer.privatnost">Privatnost</a>
         </nav>
 
         <div class="footer-line"></div>
 
         <div class="site-footer-grid">
           <div class="footer-col">
-            <h3>Vinum Academicum d.o.o.</h3>
-            <p>Vukovarska 17, 34000 Požega</p>
-            <p>OIB: 68603972982</p>
+            <h3 data-va="g.footer.vinum-academicum-d-o-o">Vinum Academicum d.o.o.</h3>
+            <p data-va="g.footer.vukovarska-17-34000-pozega">Vukovarska 17, 34000 Požega</p>
+            <p data-va="g.footer.oib-68603972982">OIB: 68603972982</p>
       </div>
 
           <div class="footer-col">
-            <h3>Podrum</h3>
-            <p>34335 Podgorje</p>
-            <p>45.4447° N, 17.7836° E</p>
+            <h3 data-va="g.footer.podrum">Podrum</h3>
+            <p data-va="g.footer.34335-podgorje">34335 Podgorje</p>
+            <p data-va="g.footer.45-4447-n-17-7836-e">45.4447° N, 17.7836° E</p>
       </div>
 
       
 
           <div class="footer-col">
-            <h3>Kontakt</h3>
-            <a href="tel:+38534621621">+385 (0)34 621 621</a>
-            <a href="mailto:imalcic@ftrr.hr">imalcic@ftrr.hr</a>
+            <h3 data-va="g.footer.kontakt-2">Kontakt</h3>
+            <a href="tel:+38534621621" data-va="g.footer.385-0-34-621-621" data-va-link>+385 (0)34 621 621</a>
+            <a href="mailto:imalcic@ftrr.hr" data-va="g.footer.imalcic-ftrr-hr" data-va-link>imalcic@ftrr.hr</a>
       </div>
         </div>
 
         <div class="site-footer-socials">
-          <a href="https://web.facebook.com/p/Vinum-Academicum-61573366985197/?_rdc=1&amp;_rdr" target="_blank" rel="noopener" aria-label="Facebook" class="icon-fb">f</a>
-          <a href="https://www.instagram.com/vinumacademicum/" target="_blank" rel="noopener" aria-label="Instagram">
+          <a href="https://web.facebook.com/p/Vinum-Academicum-61573366985197/?_rdc=1&amp;_rdr" target="_blank" rel="noopener" aria-label="Facebook" class="icon-fb" data-va-href="g.footer.facebook">f</a>
+          <a href="https://www.instagram.com/vinumacademicum/" target="_blank" rel="noopener" aria-label="Instagram" data-va-href="g.footer.instagram">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <mask id="ig-mask-footer"><rect x="0" y="0" width="24" height="24" fill="#fff"/><circle cx="12" cy="12" r="4" fill="#000"/><circle cx="17.3" cy="6.7" r="1.2" fill="#000"/></mask>
               <rect x="2" y="2" width="20" height="20" rx="6" fill="currentColor" mask="url(#ig-mask-footer)"/>
@@ -607,8 +624,8 @@
       </div>
     </div>
     <div class="site-footer-bottom">
-      <span>© Vinum Academicum. Sva prava pridržana.</span>
-      <span>Zabranjeno konzumiranje alkohola mlađima od 18 godina. Konzumirajte odgovorno.</span>
+      <span data-va="g.footer.vinum-academicum-sva-prava-pridrzana">© Vinum Academicum. Sva prava pridržana.</span>
+      <span data-va="g.footer.zabranjeno-konzumiranje-alkohola-mla">Zabranjeno konzumiranje alkohola mlađima od 18 godina. Konzumirajte odgovorno.</span>
     </div>
   </footer>
 
@@ -1479,7 +1496,18 @@
        PRIKAZ VINA
        ===================================================== */
 
+    // Kartice se uzimaju svaki put iznova: panel može dodati, sakriti ili preslagati vina.
+    function vidljiveKartice(){
+      return Array.prototype.filter.call(
+        document.querySelectorAll('#winesRow .wine-card'),
+        function(k){ return getComputedStyle(k).display !== 'none'; }
+      );
+    }
+
     function prikazi(i){
+
+      kartice = vidljiveKartice();
+      if (!kartice.length) return;
 
       trenutno = (i + kartice.length) % kartice.length;
 
@@ -1495,7 +1523,7 @@
         ? nazivEl.textContent.trim()
         : '';
 
-      var p = PODACI[naziv] || vino(
+      var p = (window.VA_CMS && window.VA_CMS.wineDetails && window.VA_CMS.wineDetails(kartica)) || PODACI[naziv] || vino(
         'Vino',
         '',
         '',
@@ -1530,6 +1558,17 @@
       el.price.textContent = cijena
         ? cijena.textContent.trim()
         : '';
+
+      /* Bazna (sidrena) cijena ispod cijene */
+      var bazna = kartica.querySelector('.wine-anchor');
+      var baznaEl = document.getElementById('wineModalAnchor');
+      if (!baznaEl){
+        baznaEl = document.createElement('div');
+        baznaEl.id = 'wineModalAnchor';
+        baznaEl.className = 'wine-modal-anchor';
+        el.price.parentNode.insertBefore(baznaEl, el.price.nextSibling);
+      }
+      baznaEl.textContent = bazna && !bazna.hidden ? bazna.textContent.trim() : '';
 
 
       /* Badgeovi */
@@ -1745,27 +1784,27 @@
        KLIK NA KARTICE
        ===================================================== */
 
-    kartice.forEach(function(kartica, i){
-
+    kartice.forEach(function(kartica){
       kartica.style.cursor = 'pointer';
+    });
 
+    /* Jedan slušač za sve kartice, i one koje panel doda naknadno. */
+    document.getElementById('winesRow').addEventListener('click', function(e){
 
-      kartica.addEventListener('click', function(){
+      var kartica = e.target.closest ? e.target.closest('.wine-card') : null;
 
-        /*
-          Klik nakon povlačenja karusela
-          ne otvara pop-up.
-        */
+      if (!kartica) return;
 
-        if (
-          kartica.closest('.is-dragging')
-        ) return;
+      /*
+        Klik nakon povlačenja karusela
+        ne otvara pop-up.
+      */
 
+      if (
+        kartica.closest('.is-dragging')
+      ) return;
 
-        otvori(i);
-
-      });
-
+      otvori(vidljiveKartice().indexOf(kartica));
     });
 
 

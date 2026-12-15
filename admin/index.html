@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="admin.css">
+<link rel="stylesheet" href="admin-cms.css">
 </head>
 <body>
 
@@ -45,20 +46,22 @@
     <nav class="tabs" id="tabs">
       <button data-tab="pregled" class="is-on">Pregled</button>
       <button data-tab="narudzbe">Narudžbe</button>
-      <button data-tab="cijene">Cijene vina</button>
+      <button data-tab="cijene">Vina i cijene</button>
+      <button data-tab="sadrzaj">Tekstovi i slike</button>
+      <button data-tab="dijelovi">Uključi / isključi</button>
     </nav>
     <div class="who"><span id="whoEmail"></span><button class="link" id="bLogout">Odjava</button></div>
   </header>
 
   <main class="wrap">
-    <section id="tPregled">
+    <section id="tPregled" data-panel="pregled">
       <h1>Pregled</h1>
       <div class="cards" id="cards"></div>
       <h2>Najnovije narudžbe</h2>
       <div id="recent"></div>
     </section>
 
-    <section id="tNarudzbe" hidden>
+    <section id="tNarudzbe" data-panel="narudzbe" hidden>
       <h1>Narudžbe</h1>
       <div class="filters">
         <input type="search" id="fSearch" placeholder="Pretraži: broj, ime, tvrtka, e-mail…">
@@ -70,10 +73,22 @@
       <div id="list"></div>
     </section>
 
-    <section id="tCijene" hidden>
-      <h1>Cijene vina</h1>
-      <p class="hint">Ove cijene vrijede za nove narudžbe i prikazuju se na stranici i u košarici. Prazno polje = „cijena prema ponudi“. Već zaprimljene narudžbe zadržavaju cijene iz trenutka narudžbe.</p>
-      <div id="products"></div>
+    <section id="tCijene" data-panel="cijene" hidden>
+      <h1>Vina i cijene</h1>
+      <p class="hint">Ovdje mijenjate cijene, bazne cijene, opise i slike vina te dodajete nova vina. Cijene vrijede za nove narudžbe i odmah se prikazuju na stranici i u košarici. Već zaprimljene narudžbe zadržavaju cijene iz trenutka narudžbe.</p>
+      <div id="vinaHost"><div class="loading">Učitavanje…</div></div>
+    </section>
+
+    <section id="tSadrzaj" data-panel="sadrzaj" hidden>
+      <h1>Tekstovi i slike</h1>
+      <p class="hint">Odaberite stranicu, zatim otvorite dio stranice koji želite promijeniti. Upišite novi tekst ili odaberite novu sliku i kliknite <b>Spremi</b>. Promjena je na stranici odmah. Ako pogriješite, kliknite <b>Vrati izvorno</b> ili <b>Povijest</b>.</p>
+      <div id="sadrzajHost"><div class="loading">Učitavanje…</div></div>
+    </section>
+
+    <section id="tDijelovi" data-panel="dijelovi" hidden>
+      <h1>Uključi / isključi dijelove stranice</h1>
+      <p class="hint">Sakriveni dio se ne briše – samo se ne prikazuje posjetiteljima. U bilo kojem trenutku ga možete ponovno uključiti.</p>
+      <div id="dijeloviHost"><div class="loading">Učitavanje…</div></div>
     </section>
   </main>
 </div>
@@ -94,6 +109,8 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="admin.js"></script>
+<script src="admin-cms.js"></script>
+<script src="admin-orders.js"></script>
 <script>
 (function(){
   var top=document.querySelector('.top'), b=document.getElementById('bBurger');

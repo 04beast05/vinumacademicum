@@ -178,3 +178,42 @@ Brisanje testnih narudžbi: SQL Editor → `delete from public.orders;` (kaskadn
 | Supabase i Resend računi, ključevi, `supabase secrets set`, `functions deploy` | vi |
 | Kreiranje admin korisnika u Supabase Auth + `insert into admins` | vi |
 | Pravna provjera `gdpr.html` i rokova čuvanja | pravna služba / službenik za zaštitu podataka |
+
+---
+## 9. Uređivanje stranice iz panela (tekstovi, slike, vina, uključivanje dijelova)
+
+### Objava (jednom)
+1. **Supabase → SQL Editor** → zalijepite cijeli `supabase/migrations/003_sadrzaj_stranice.sql` → **Run**. Postojeće narudžbe i tablice se ne mijenjaju; vinima se dodaju opis, slika i bazna cijena (= današnja cijena). Datoteku je sigurno pokrenuti više puta.
+2. `supabase functions deploy posalji-narudzbu --no-verify-jwt` (funkcija sada poštuje prekidač „Trgovina i košarica”).
+3. Pošaljite promjene na GitHub (Vercel ih sam objavi).
+
+### Kako radi
+- Svaki tekst, slika, video i dio stranice u HTML-u ima oznaku (`data-va…`). `assets/cms.js` iz baze učita samo ono što je promijenjeno u panelu i to zamijeni. **Ako baza ne odgovori, stranica izgleda točno kao izvorni HTML.**
+- Izmjene se spremaju u `site_content` (s poviješću u `site_content_history`), prekidači u `site_sections`, postavke u `site_settings`, slike i videi u Storage spremnik `site-media`.
+- Vina (naziv, opis, slika, cijena, bazna cijena, redoslijed, prikaz) dolaze iz tablice `products`. Nova vina dodana u panelu automatski dobivaju karticu, pop-up i gumb za košaricu.
+- **Bazna (sidrena) cijena** se nikad ne mijenja sama. Postavljena je na cijenu koja vrijedi danas (referentni datum 10. 9. 2026.). Ako se vinu promijeni cijena, bazna ostaje.
+- Ako se u HTML ručno doda novi tekst ili slika, treba mu dodati oznaku (npr. `data-va="index.nova-sekcija.1"`), inače se neće moći uređivati u panelu.
+
+### Napomena (GDPR)
+Stranica u pregledniku posjetitelja (`localStorage`, ključ `va_cms_v1`) pamti zadnje učitane javne izmjene sadržaja, da se stranica brže prikaže. To nisu osobni podaci, ali ako odjeljak 9. politike privatnosti nabraja sve zapise, dodajte i ovaj (sada se može urediti u panelu: Tekstovi i slike → Politika privatnosti).
+
+---
+## 10. Narudžbe: ručni unos, promjena broja, potvrda s PDV-om, brisanje
+
+### Objava (jednom)
+1. **Supabase → SQL Editor** → pokrenite `supabase/migrations/004_narudzbe_dodaci.sql` (dodaje stupce i funkcije; postojeće narudžbe ostaju).
+2. Ponovno objavite **obje** funkcije (dijele zajednički kod u `_shared/`):
+   ```bash
+   supabase functions deploy admin-order-action --no-verify-jwt
+   supabase functions deploy posalji-narudzbu --no-verify-jwt
+   ```
+3. Pošaljite promjene na GitHub.
+
+### Što je novo u panelu
+- **Brzo otvaranje po broju** (Pregled i Narudžbe): upišite „12” ili cijeli broj „VA-2026-00012”.
+- **+ Upiši narudžbu (telefon / uživo)**: narudžba bez web-obrasca; e-mail kupca nije obavezan (tada mu se ništa ne šalje).
+- U detaljima narudžbe, dio **Ispis i ostalo**:
+  - **Ispiši potvrdu s PDV-om** (potvrđene i izvršene) ili **obavijest o odbijanju** (odbijene) – otvara se pregled koji se ispisuje ili sprema kao PDF. Potvrda NIJE račun (fiskalizirani račun i dalje izdaje računovodstveni/fiskalni program).
+  - **Promijeni broj narudžbe** – broj mora biti jedinstven; promjena se bilježi u povijesti.
+  - **Obriši narudžbu** – trajno. U tablici `order_deletions` ostaje samo broj, iznos, tko i kada je obrisao te razlog (bez podataka kupca, zbog GDPR-a).
+- **Podaci prodavatelja na potvrdama** (dno kartice Narudžbe): naziv, adresa, OIB, telefon, e-mail, IBAN, stopa PDV-a i napomena.

@@ -11,6 +11,7 @@
   var S = { user:null, orders:[], products:[], recovery:false };
   var ST = { pending:'Nova', contacted:'Kontaktiran', confirmed:'Potvrđena', rejected:'Odbijena', completed:'Izvršena' };
   var KIND = { admin_notification:'Obavijest vinariji', customer_receipt:'Potvrda primitka kupcu', customer_confirmation:'Potvrda narudžbe kupcu', customer_rejection:'Obavijest o odbijanju kupcu' };
+  var SRC = { web:'Web', telefon:'Telefon', uzivo:'Uživo', email:'E-mail', ostalo:'Ostalo' };
   var PICK = { ftrr:'Osobno preuzimanje – FTRR, Vukovarska 17, Požega', delivery:'Dostava / preuzimanje po dogovoru' };
 
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -78,6 +79,7 @@
   /* ================= APLIKACIJA ================= */
   function enter(){
     show('vApp'); $('whoEmail').textContent = S.user.email;
+    document.dispatchEvent(new CustomEvent('va:admin-enter', { detail: { user: S.user } }));
     Promise.all([loadOrders(), loadProducts()]).then(function(){ renderAll(); route(); });
   }
   function loadOrders(){
@@ -93,8 +95,11 @@
 
   $('tabs').addEventListener('click', function(e){
     var b = e.target.closest('button[data-tab]'); if (!b) return;
+    if (window.VA_ADMIN && window.VA_ADMIN.canLeave && !window.VA_ADMIN.canLeave()) return;
     document.querySelectorAll('#tabs button').forEach(function(x){ x.classList.toggle('is-on', x === b); });
-    $('tPregled').hidden = b.dataset.tab !== 'pregled'; $('tNarudzbe').hidden = b.dataset.tab !== 'narudzbe'; $('tCijene').hidden = b.dataset.tab !== 'cijene';
+    document.querySelectorAll('section[data-panel]').forEach(function(sec){ sec.hidden = sec.dataset.panel !== b.dataset.tab; });
+    window.scrollTo(0, 0);
+    document.dispatchEvent(new CustomEvent('va:tab', { detail: b.dataset.tab }));
   });
   function goTab(t){ var b = document.querySelector('#tabs button[data-tab="'+t+'"]'); if (b) b.click(); }
 
@@ -110,8 +115,8 @@
     if (!list.length) return '<div class="empty">Nema narudžbi.</div>';
     return '<table class="t"><thead><tr><th>Datum</th><th>Broj</th><th>Kupac</th><th>Vrsta</th><th>Boca</th><th>Iznos</th><th>Status</th></tr></thead><tbody>' +
       list.map(function(o){
-        return '<tr class="row" data-id="'+o.id+'"><td data-l="Datum" class="sm">'+dshort(o.created_at)+'</td><td data-l="Broj" class="num">'+esc(o.order_number)+'</td><td data-l="Kupac">'+esc(name(o))+'<div class="sm">'+esc(o.email)+'</div></td>' +
-          '<td data-l="Vrsta">'+(o.customer_type === 'company' ? 'Pravna' : 'Fizička')+'</td><td data-l="Boca">'+bottles(o)+'</td><td data-l="Iznos">'+eur(o.total_amount)+'</td><td>'+badge(o.status)+'</td></tr>';
+        return '<tr class="row" data-id="'+o.id+'"><td data-l="Datum" class="sm">'+dshort(o.created_at)+'</td><td data-l="Broj" class="num">'+esc(o.order_number)+'</td><td data-l="Kupac">'+esc(name(o))+'<div class="sm">'+esc(o.email || o.phone || '')+'</div></td>' +
+          '<td data-l="Vrsta">'+(o.customer_type === 'company' ? 'Pravna' : 'Fizička')+(o.source && o.source !== 'web' ? '<div class="sm">'+esc(SRC[o.source] || o.source)+'</div>' : '')+'</td><td data-l="Boca">'+bottles(o)+'</td><td data-l="Iznos">'+eur(o.total_amount)+'</td><td>'+badge(o.status)+'</td></tr>';
       }).join('') + '</tbody></table>';
   }
   function renderRecent(){ $('recent').innerHTML = rowsTable(S.orders.slice(0,8)); }
@@ -134,6 +139,7 @@
 
   /* ---------- cijene vina ---------- */
   function renderProducts(){
+    if (!$('products')) return;   // kartica „Vina i cijene” je u admin-cms.js
     $('products').innerHTML = S.products.map(function(p){
       return '<div class="prod-row" data-id="'+esc(p.id)+'"><div><b>'+esc(p.name)+'</b><div class="id">'+esc(p.id)+'</div></div>' +
         '<input type="text" inputmode="decimal" placeholder="npr. 12,50" value="'+(p.price == null ? '' : String(p.price).replace('.',','))+'" aria-label="Cijena '+esc(p.name)+' (EUR)">' +
@@ -141,7 +147,7 @@
         '<button class="btn sm" type="button">Spremi</button></div>';
     }).join('') || '<div class="empty">Nema vina u tablici products. Pokrenite 002_proizvodi.sql.</div>';
   }
-  $('products').addEventListener('click', function(e){
+  if ($('products')) $('products').addEventListener('click', function(e){
     var b = e.target.closest('button'); if (!b) return;
     var row = b.closest('.prod-row'), raw = row.querySelector('input[type=text]').value.trim().replace(',','.'), price = raw === '' ? null : Number(raw);
     if (price !== null && (isNaN(price) || price < 0)){ toast('Neispravna cijena.', true); return; }
@@ -180,12 +186,12 @@
       : kv('Vrsta','Fizička osoba') + kv('Ime i prezime', esc(name(o)));
     $('dBody').innerHTML =
       '<div class="d-head"><div><div class="d-title" id="dTitle">'+esc(o.order_number)+'</div></div>'+badge(o.status)+'</div>' +
-      '<div class="d-sub">Zaprimljeno '+esc(dt(o.created_at))+(o.confirmed_at ? ' · potvrđeno '+esc(dt(o.confirmed_at)) : '')+(o.fulfilled_at ? ' · izvršeno '+esc(dt(o.fulfilled_at)) : '')+'</div>' +
+      '<div class="d-sub">Zaprimljeno '+esc(dt(o.created_at))+(o.confirmed_at ? ' · potvrđeno '+esc(dt(o.confirmed_at)) : '')+(o.fulfilled_at ? ' · izvršeno '+esc(dt(o.fulfilled_at)) : '')+(o.source && o.source !== 'web' ? ' · upisano ručno ('+esc(SRC[o.source] || o.source)+(o.created_by_email ? ', '+esc(o.created_by_email) : '')+')' : '')+'</div>' +
       '<div class="kv">'+cust+
-        kv('E-mail','<a href="mailto:'+esc(o.email)+'">'+esc(o.email)+'</a>') + kv('Mobitel','<a href="tel:'+esc(tel(o.phone))+'">'+esc(o.phone)+'</a>') +
+        kv('E-mail', o.email ? '<a href="mailto:'+esc(o.email)+'">'+esc(o.email)+'</a>' : '—') + kv('Mobitel', o.phone ? '<a href="tel:'+esc(tel(o.phone))+'">'+esc(o.phone)+'</a>' : '—') +
         kv('Preuzimanje', esc(PICK[o.pickup_method])) + (o.customer_note ? kv('Napomena kupca', esc(o.customer_note).replace(/\n/g,'<br>')) : '') + '</div>' +
-      '<div class="d-actions"><a class="btn ghost" href="tel:'+esc(tel(o.phone))+'" style="display:inline-flex;align-items:center;text-decoration:none">Nazovi kupca</a>' +
-        '<a class="btn ghost" href="mailto:'+esc(o.email)+'?subject='+encodeURIComponent('Vaša narudžba '+o.order_number+' – Vinum Academicum')+'" style="display:inline-flex;align-items:center;text-decoration:none">Pošalji e-mail</a>'+acts+'</div>' +
+      '<div class="d-actions">'+(o.phone ? '<a class="btn ghost" href="tel:'+esc(tel(o.phone))+'" style="display:inline-flex;align-items:center;text-decoration:none">Nazovi kupca</a>' : '') +
+        (o.email ? '<a class="btn ghost" href="mailto:'+esc(o.email)+'?subject='+encodeURIComponent('Vaša narudžba '+o.order_number+' – Vinum Academicum')+'" style="display:inline-flex;align-items:center;text-decoration:none">Pošalji e-mail</a>' : '')+acts+'</div>' +
       '<div class="sec"><h3>Vina i količine</h3><table class="t"><thead><tr><th>Vino</th><th>Količina</th>'+(priced ? '<th>Cijena / boca</th><th>Iznos s PDV-om</th>' : '')+'</tr></thead><tbody>' +
         items.map(function(i){ return '<tr><td>'+esc(i.product_name)+'</td><td>'+i.quantity+' boca'+(priced ? '<div class="sm">'+eur(i.line_total)+' s PDV-om</div>' : '')+'</td>'+(priced ? '<td>'+eur(i.unit_price)+'</td><td>'+eur(i.line_total)+'</td>' : '')+'</tr>'; }).join('') +
         '</tbody></table><p style="margin-top:12px"><b>Ukupno: '+bottles(o)+' boca</b>'+(priced ? ' · <b>'+eur(o.total_amount)+' s PDV-om</b>' : ' · cijena prema ponudi')+'</p></div>' +
@@ -193,11 +199,18 @@
       (o.rejection_reason ? '<div class="sec"><h3>Razlog odbijanja</h3><div class="note-box">'+esc(o.rejection_reason)+'</div></div>' : '') +
       '<div class="sec"><h3>Interna napomena (kupac je ne vidi)</h3><textarea id="adminNote" maxlength="2000">'+esc(o.admin_note || '')+'</textarea><div class="modal-actions" style="margin-top:10px"><button class="btn sm" data-a="save_note">Spremi napomenu</button></div></div>' +
       '<div class="sec"><h3>Povijest statusa</h3><ul class="tl">'+hist.map(function(h){
-        return '<li><b>'+esc(h.from_status ? ST[h.from_status] + ' → ' + ST[h.to_status] : ST[h.to_status])+'</b><small>'+esc(dt(h.created_at))+(h.changed_by_email ? ' · '+esc(h.changed_by_email) : '')+'</small>'+(h.note ? '<div>'+esc(h.note)+'</div>' : '')+'</li>';
+        return '<li><b>'+esc(h.from_status === h.to_status ? 'Izmjena' : h.from_status ? ST[h.from_status] + ' → ' + ST[h.to_status] : ST[h.to_status])+'</b><small>'+esc(dt(h.created_at))+(h.changed_by_email ? ' · '+esc(h.changed_by_email) : '')+'</small>'+(h.note ? '<div>'+esc(h.note)+'</div>' : '')+'</li>';
       }).join('')+'</ul></div>' +
       '<div class="sec"><h3>E-mailovi</h3>'+(logs.length ? '<table class="t"><tbody>'+logs.map(function(l){
         return '<tr><td>'+esc(KIND[l.kind]||l.kind)+'<div class="sm">'+esc(l.recipient)+'</div></td><td class="sm">'+esc(dt(l.created_at))+'</td><td>'+(l.status === 'sent' ? 'Poslano' : '<span style="color:#b3261e">Nije poslano</span><div class="sm">'+esc(l.error||'')+'</div>')+'</td><td><button class="btn ghost sm" data-resend="'+esc(l.kind)+'">Pošalji ponovno</button></td></tr>';
-      }).join('')+'</tbody></table>' : '<div class="empty" style="padding:20px 0">Nema zapisa o slanju e-mailova.</div>')+'</div>';
+      }).join('')+'</tbody></table>' : '<div class="empty" style="padding:20px 0">Nema zapisa o slanju e-mailova.</div>')+'</div>' + extraTools(o);
+  }
+  function extraTools(o){
+    var canPrint = o.status === 'confirmed' || o.status === 'completed' || o.status === 'rejected';
+    return '<div class="sec"><h3>Ispis i ostalo</h3><div class="d-actions">' +
+      (canPrint ? '<button class="btn" data-x="print">' + (o.status === 'rejected' ? 'Ispiši obavijest o odbijanju' : 'Ispiši potvrdu s PDV-om') + '</button>'
+                : '<p class="small" style="width:100%">Potvrdu s PDV-om možete ispisati kad narudžbu potvrdite ili odbijete.</p>') +
+      '<button class="btn ghost" data-x="number">Promijeni broj narudžbe</button><button class="btn danger" data-x="delete">Obriši narudžbu</button></div></div>';
   }
   $('dBody').addEventListener('click', function(e){
     var b = e.target.closest('button'); if (!b || !cur) return;
@@ -228,7 +241,7 @@
     if (!r.ok){ toast(r.error || 'Radnja nije uspjela.', true); return false; }
     if (r.already) toast('Narudžba je već u tom statusu – ništa nije promijenjeno.');
     else if (r.email && !r.email.ok) toast(okMsg + ' E-mail kupcu NIJE poslan (' + (r.email.error||'greška') + ') – pokušajte ponovno u detaljima narudžbe.', true);
-    else toast(okMsg + (r.email ? ' E-mail kupcu je poslan.' : ''));
+    else toast(okMsg + (r.email ? (r.email.skipped ? ' Kupac nema e-mail – javite mu se telefonom ili mu predajte ispisanu potvrdu.' : ' E-mail kupcu je poslan.') : ''));
     closeModal(); refreshCurrent(); return true;
   }
   function simpleModal(title, text, action, label){
@@ -236,7 +249,7 @@
     $('mgo').onclick = function(){ this.disabled = true; callAdmin({ action:action, order_id:cur.id }).then(function(r){ if (!afterAction(r, 'Status je promijenjen.')) $('mgo') && ($('mgo').disabled = false); }); };
   }
   function rejectModal(){
-    openModal('<h3>Odbij narudžbu</h3><p class="sub">Narudžba '+esc(cur.order_number)+' · kupac će primiti e-mail na <b>'+esc(cur.email)+'</b>.</p><div class="fgap"><label>Razlog / poruka kupcu*<textarea id="rReason" maxlength="2000" placeholder="npr. Trenutno nemamo traženu količinu na zalihama."></textarea></label><div class="msg" id="rMsg"></div></div><div class="modal-actions"><button class="btn ghost" data-mclose>Odustani</button><button class="btn danger" id="mgo">Odbij i obavijesti kupca</button></div>');
+    openModal('<h3>Odbij narudžbu</h3><p class="sub">Narudžba '+esc(cur.order_number)+' · '+(cur.email ? 'kupac će primiti e-mail na <b>'+esc(cur.email)+'</b>.' : 'kupac nema e-mail, pa mu se obavijest ne šalje – javite mu se telefonom.')+'</p><div class="fgap"><label>Razlog / poruka kupcu*<textarea id="rReason" maxlength="2000" placeholder="npr. Trenutno nemamo traženu količinu na zalihama."></textarea></label><div class="msg" id="rMsg"></div></div><div class="modal-actions"><button class="btn ghost" data-mclose>Odustani</button><button class="btn danger" id="mgo">'+(cur.email ? 'Odbij i obavijesti kupca' : 'Odbij narudžbu')+'</button></div>');
     $('mgo').onclick = function(){
       var v = $('rReason').value.trim(); if (!v){ $('rMsg').textContent = 'Unesite razlog odbijanja.'; return; }
       this.disabled = true; callAdmin({ action:'reject', order_id:cur.id, note:v }).then(function(r){ if (!afterAction(r, 'Narudžba je odbijena.')) $('mgo') && ($('mgo').disabled = false); });
@@ -255,11 +268,11 @@
       $('eiTotal').textContent = totalTxt();
     }
     var opts = S.products.filter(function(p){ return p.active; }).map(function(p){ return '<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>'; }).join('');
-    openModal('<h3>Potvrdi narudžbu</h3><p class="sub">Narudžba <b>'+esc(o.order_number)+'</b> · potvrda se šalje kupcu na <b>'+esc(o.email)+'</b>. Ako se tijekom dogovora nešto promijenilo, uredite stavke prije potvrde – promjene se spremaju i evidentiraju.</p>' +
+    openModal('<h3>Potvrdi narudžbu</h3><p class="sub">Narudžba <b>'+esc(o.order_number)+'</b> · '+(o.email ? 'potvrda se šalje kupcu na <b>'+esc(o.email)+'</b>.' : 'kupac nema e-mail, pa mu se potvrda ne šalje.')+' Ako se tijekom dogovora nešto promijenilo, uredite stavke prije potvrde – promjene se spremaju i evidentiraju.</p>' +
       '<div class="fgap"><div><table class="edit-items"><tbody id="eiBody"></tbody></table><div class="addrow"><select id="eiSel">'+opts+'</select><button type="button" class="btn ghost sm" id="eiAdd">Dodaj vino</button></div><div style="text-align:right;font-size:13px">Ukupno: <b id="eiTotal"></b></div></div>' +
       '<label>Način preuzimanja<select id="cPickup"><option value="ftrr">'+esc(PICK.ftrr)+'</option><option value="delivery">'+esc(PICK.delivery)+'</option></select></label>' +
       '<label>Završna poruka kupcu (neobavezno)<textarea id="cMsg" maxlength="2000" placeholder="npr. Vina će biti spremna u petak od 14 h."></textarea></label><div class="msg" id="cErr"></div></div>' +
-      '<div class="modal-actions"><button class="btn ghost" data-mclose>Odustani</button><button class="btn" id="mgo">Potvrdi i pošalji e-mail kupcu</button></div>');
+      '<div class="modal-actions"><button class="btn ghost" data-mclose>Odustani</button><button class="btn" id="mgo">'+(o.email ? 'Potvrdi i pošalji e-mail kupcu' : 'Potvrdi narudžbu')+'</button></div>');
     $('cPickup').value = pickup; draw();
     $('eiBody').addEventListener('input', function(e){
       var tr = e.target.closest('tr'), f = e.target.dataset.f, i = rows[+tr.dataset.i];
@@ -296,6 +309,13 @@
     if (m){ goTab('narudzbe'); openOrder(m[1]); }
   }
   window.addEventListener('hashchange', function(){ if (S.user && $('vApp') && !$('vApp').hidden) route(); });
+
+  // zajedničke pomoćne funkcije za admin-cms.js
+  window.VA_ADMIN = { sb: sb, SUPABASE_URL: SUPABASE_URL, toast: toast, esc: esc, eur: eur, dt: dt, user: function(){ return S.user; },
+                      openModal: openModal, closeModal: closeModal, goTab: goTab, reloadProducts: function(){ return loadProducts(); },
+                      callAdmin: callAdmin, openOrder: openOrder, closeDrawer: closeDrawer, current: function(){ return cur; },
+                      orders: function(){ return S.orders; }, products: function(){ return S.products; }, ST: ST, SRC: SRC, PICK: PICK,
+                      name: name, contact: contact, reloadOrders: function(){ return loadOrders().then(renderAll); } };
 
   boot();
 })();

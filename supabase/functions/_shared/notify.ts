@@ -6,13 +6,15 @@ export const KINDS: Kind[] = ["admin_notification", "customer_receipt", "custome
 
 // Šalje e-mail putem Resenda (samo na serveru) i UVIJEK upisuje rezultat u email_log.
 // Nikada ne baca iznimku – neuspjeh e-maila ne smije utjecati na spremljenu narudžbu.
-export async function sendOrderEmail(sb: SupabaseClient, orderId: string, kind: Kind): Promise<{ ok: boolean; error?: string }> {
-  const adminEmail = Deno.env.get("ADMIN_NOTIFICATION_EMAIL") ?? "irengel@ftrr.hr";
+export async function sendOrderEmail(sb: SupabaseClient, orderId: string, kind: Kind): Promise<{ ok: boolean; error?: string; skipped?: boolean }> {
+  const adminEmail = Deno.env.get("ADMIN_NOTIFICATION_EMAIL") || "imalcic@ftrr.hr";
   let recipient = adminEmail;
   try {
     const { data, error } = await sb.from("orders").select("*, items:order_items(product_name, quantity, unit_price, line_total)").eq("id", orderId).single();
     if (error || !data) throw new Error("Narudžba nije pronađena");
     const order = data as unknown as Order;
+    // narudžba upisana ručno (telefon/uživo) može biti bez e-maila kupca – tada se kupcu ništa ne šalje
+    if (kind !== "admin_notification" && !order.email) return { ok: true, skipped: true };
     const cfg = { siteUrl: Deno.env.get("SITE_URL") ?? "https://vinumacademicum.ftrr.hr", logoUrl: Deno.env.get("EMAIL_LOGO_URL") || undefined, adminEmail };
 
     const mail = kind === "admin_notification" ? adminNotificationEmail(order, cfg)

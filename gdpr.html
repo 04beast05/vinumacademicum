@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Politika privatnosti – Vinum Academicum</title>
+<title data-va="gdpr.meta.1">Politika privatnosti – Vinum Academicum</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
@@ -34,33 +34,34 @@
   @media (max-width:720px){ .gdpr{ padding:40px 20px 80px; } .gdpr nav.toc{ columns:1; } .gdpr h2{ font-size:25px; } }
 
 </style>
+<script src="assets/cms.js"></script>
 </head>
 <body>
 
   <!-- ---------- PROVJERA PUNOLJETNOSTI ---------- -->
-  <div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Provjera punoljetnosti">
+  <div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Provjera punoljetnosti" data-va-region="g.age">
     <div class="age-gate-inner">
-      <img class="age-gate-logo" src="assets/img/vinumlogobijeli.svg" alt="Vinum Academicum">
-      <h2 class="age-gate-title">Unesite datum rođenja</h2>
-      <p class="age-gate-text">Ova stranica sadrži informacije o alkoholnim proizvodima te je namijenjena isključivo osobama starijim od 18 godina.</p>
+      <img class="age-gate-logo" src="assets/img/vinumlogobijeli.svg" alt="Vinum Academicum" data-va-img="g.logo">
+      <h2 class="age-gate-title" data-va="g.age.unesite-datum-ro-enja">Unesite datum rođenja</h2>
+      <p class="age-gate-text" data-va="g.age.ova-stranica-sadrzi-informacije-o-al">Ova stranica sadrži informacije o alkoholnim proizvodima te je namijenjena isključivo osobama starijim od 18 godina.</p>
       <form class="age-gate-form" id="ageGateForm" novalidate autocomplete="off">
         <div class="age-gate-fields">
-          <label class="age-gate-field"><span>Dan</span><input type="text" id="ageDay" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="DD" aria-label="Dan rođenja"></label>
-          <label class="age-gate-field"><span>Mjesec</span><input type="text" id="ageMonth" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="MM" aria-label="Mjesec rođenja"></label>
-          <label class="age-gate-field age-gate-field--year"><span>Godina</span><input type="text" id="ageYear" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="GGGG" aria-label="Godina rođenja"></label>
+          <label class="age-gate-field"><span data-va="g.age.dan">Dan</span><input type="text" id="ageDay" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="DD" aria-label="Dan rođenja" data-va-ph="g.age.dd"></label>
+          <label class="age-gate-field"><span data-va="g.age.mjesec">Mjesec</span><input type="text" id="ageMonth" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="MM" aria-label="Mjesec rođenja" data-va-ph="g.age.mm"></label>
+          <label class="age-gate-field age-gate-field--year"><span data-va="g.age.godina">Godina</span><input type="text" id="ageYear" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="GGGG" aria-label="Godina rođenja" data-va-ph="g.age.gggg"></label>
         </div>
         <p class="age-gate-error" id="ageGateError" role="alert" aria-live="polite"></p>
         <div class="age-gate-actions">
-          <button type="submit" class="btn btn-light age-gate-btn" id="ageGateSubmit">Nastavi</button>
+          <button type="submit" class="btn btn-light age-gate-btn" id="ageGateSubmit" data-va="g.age.nastavi">Nastavi</button>
         </div>
       </form>
-      <p class="age-gate-note">Zabranjeno konzumiranje alkohola mlađima od 18 godina. Konzumirajte odgovorno.</p>
+      <p class="age-gate-note" data-va="g.age.zabranjeno-konzumiranje-alkohola-mla">Zabranjeno konzumiranje alkohola mlađima od 18 godina. Konzumirajte odgovorno.</p>
     </div>
   </div>
-  <div class="age-gate-blocked" id="ageGateBlocked" aria-hidden="true">
+  <div class="age-gate-blocked" id="ageGateBlocked" aria-hidden="true" data-va-region="g.age">
     <div class="age-gate-blocked-inner">
-      <p>Nažalost, sadržaj ove stranice namijenjen je isključivo osobama starijim od 18 godina.</p>
-      <a href="https://www.google.com/" class="btn btn-light age-gate-btn">Napusti stranicu</a>
+      <p data-va="g.age.nazalost-sadrzaj-ove-stranice-namije">Nažalost, sadržaj ove stranice namijenjen je isključivo osobama starijim od 18 godina.</p>
+      <a href="https://www.google.com/" class="btn btn-light age-gate-btn" data-va="g.age.napusti-stranicu" data-va-link>Napusti stranicu</a>
     </div>
   </div>
   <script>
@@ -154,15 +155,15 @@
     })();
   </script>
 
-  <nav class="navbar">
+  <nav class="navbar" data-va-region="g.nav">
     <a href="index.html" class="nav-logo" aria-label="Vinum Academicum">
-      <img src="assets/img/vinumlogobijeli.svg" alt="Vinum Academicum">
+      <img src="assets/img/vinumlogobijeli.svg" alt="Vinum Academicum" data-va-img="g.logo">
     </a>
     <div class="nav-right">
       <ul class="nav-links">
-        <li><a href="index.html#nasa-prica">Naša priča</a></li>
-        <li><a href="index.html#terroir">Terroir</a></li>
-        <li><a href="index.html#kolekcija-vina">Kolekcija vina</a></li>
+        <li><a href="index.html#nasa-prica" data-va="g.nav.nasa-prica">Naša priča</a></li>
+        <li><a href="index.html#terroir" data-va="g.nav.terroir">Terroir</a></li>
+        <li><a href="index.html#kolekcija-vina" data-va="g.nav.kolekcija-vina">Kolekcija vina</a></li>
       </ul>
       <div class="menu-icon" id="menuToggle" aria-label="Meni" aria-expanded="false" role="button" tabindex="0">
         <span></span>
@@ -172,12 +173,12 @@
     </div>
   </nav>
 
-  <div class="site-menu" id="siteMenu" aria-hidden="true">
+  <div class="site-menu" id="siteMenu" aria-hidden="true" data-va-region="g.menu">
     <div class="site-menu-overlay" data-menu-close></div>
     <div class="site-menu-panel">
       <div class="site-menu-head">
         <a href="index.html" class="site-menu-logo" aria-label="Vinum Academicum">
-          <img src="assets/img/vinumlogobijeli.svg" alt="Vinum Academicum">
+          <img src="assets/img/vinumlogobijeli.svg" alt="Vinum Academicum" data-va-img="g.logo">
         </a>
         <button class="site-menu-close" type="button" aria-label="Zatvori izbornik" data-menu-close>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 L19 19 M19 5 L5 19" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
@@ -185,20 +186,20 @@
       </div>
 
       <nav class="site-menu-links">
-        <a href="index.html#nasa-prica" data-menu-close>Naša priča</a>
-        <a href="index.html#terroir" data-menu-close>Terroir</a>
-        <a href="index.html#kolekcija-vina" data-menu-close>Kolekcija vina</a>
-        <a href="index.html#rudinske-glave" data-menu-close>Rudinske glave</a>
-        <a href="index.html#posjetite-nas" data-menu-close>Posjetite nas</a>
-        <a href="index.html#posjetite-nas" data-menu-close>Novosti</a>
-        <a href="kosarica.html" data-menu-close>Košarica</a>
+        <a href="index.html#nasa-prica" data-menu-close data-va="g.menu.nasa-prica">Naša priča</a>
+        <a href="index.html#terroir" data-menu-close data-va="g.menu.terroir">Terroir</a>
+        <a href="index.html#kolekcija-vina" data-menu-close data-va="g.menu.kolekcija-vina">Kolekcija vina</a>
+        <a href="index.html#rudinske-glave" data-menu-close data-va="g.menu.rudinske-glave">Rudinske glave</a>
+        <a href="index.html#posjetite-nas" data-menu-close data-va="g.menu.posjetite-nas">Posjetite nas</a>
+        <a href="index.html#posjetite-nas" data-menu-close data-va="g.menu.novosti">Novosti</a>
+        <a href="kosarica.html" data-menu-close data-va="g.menu.kosarica">Košarica</a>
       </nav>
 
       <div class="site-menu-bottom">
-        <a href="kosarica.html" class="site-menu-cta">Kupi naše vino</a>
+        <a href="kosarica.html" class="site-menu-cta" data-va="g.menu.kupi-nase-vino">Kupi naše vino</a>
         <div class="site-menu-socials">
-          <a href="https://web.facebook.com/p/Vinum-Academicum-61573366985197/?_rdc=1&amp;_rdr" target="_blank" rel="noopener" aria-label="Facebook" class="icon-fb">f</a>
-          <a href="https://www.instagram.com/vinumacademicum/" target="_blank" rel="noopener" aria-label="Instagram">
+          <a href="https://web.facebook.com/p/Vinum-Academicum-61573366985197/?_rdc=1&amp;_rdr" target="_blank" rel="noopener" aria-label="Facebook" class="icon-fb" data-va-href="g.menu.facebook">f</a>
+          <a href="https://www.instagram.com/vinumacademicum/" target="_blank" rel="noopener" aria-label="Instagram" data-va-href="g.menu.instagram">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <mask id="ig-mask-menu"><rect x="0" y="0" width="24" height="24" fill="#fff"/><circle cx="12" cy="12" r="4" fill="#000"/><circle cx="17.3" cy="6.7" r="1.2" fill="#000"/></mask>
               <rect x="2" y="2" width="20" height="20" rx="6" fill="currentColor" mask="url(#ig-mask-menu)"/>
@@ -211,34 +212,34 @@
   </div>
 
 
-  <section class="kontakt-hero">
+  <section class="kontakt-hero" data-va-bg="gdpr.kontakt-hero.bg1" data-va-section="gdpr.kontakt-hero">
     <div class="kontakt-hero-copy">
-      <h1>Politika privatnosti</h1>
-      <p>Informacije o obradi osobnih podataka sukladno Uredbi (EU) 2016/679 (GDPR) i Zakonu o provedbi Opće uredbe o zaštiti podataka.</p>
+      <h1 data-va="gdpr.kontakt-hero.1">Politika privatnosti</h1>
+      <p data-va="gdpr.kontakt-hero.2">Informacije o obradi osobnih podataka sukladno Uredbi (EU) 2016/679 (GDPR) i Zakonu o provedbi Opće uredbe o zaštiti podataka.</p>
     </div>
   </section>
 
-  <section class="gdpr">
+  <section class="gdpr" data-va-section="gdpr.gdpr">
     <div class="gdpr-inner">
-      <p class="upd">Zadnje ažuriranje: 14. listopada 2026.</p>
-      <p class="lead">Vinum Academicum d.o.o. poštuje vašu privatnost. U ovom dokumentu objašnjavamo koje osobne podatke prikupljamo putem ove web stranice (obrazac za kontakt i košarica za upit o narudžbi vina), zašto ih obrađujemo, koliko dugo ih čuvamo, s kim ih dijelimo i koja prava imate.</p>
+      <p class="upd" data-va="gdpr.gdpr.1">Zadnje ažuriranje: 14. listopada 2026.</p>
+      <p class="lead" data-va="gdpr.gdpr.2">Vinum Academicum d.o.o. poštuje vašu privatnost. U ovom dokumentu objašnjavamo koje osobne podatke prikupljamo putem ove web stranice (obrazac za kontakt i košarica za upit o narudžbi vina), zašto ih obrađujemo, koliko dugo ih čuvamo, s kim ih dijelimo i koja prava imate.</p>
 
       <nav class="toc" aria-label="Sadržaj">
-        <a href="#voditelj">1. Voditelj obrade</a>
-        <a href="#podaci">2. Podaci koje prikupljamo</a>
-        <a href="#svrhe">3. Svrhe i pravne osnove</a>
-        <a href="#rokovi">4. Rok čuvanja</a>
-        <a href="#primatelji">5. Primatelji i izvršitelji obrade</a>
-        <a href="#trece">6. Prijenos izvan EU/EGP-a</a>
-        <a href="#prava">7. Vaša prava</a>
-        <a href="#sigurnost">8. Sigurnost podataka</a>
-        <a href="#kolacici">9. Kolačići i lokalna pohrana</a>
-        <a href="#maloljetnici">10. Maloljetne osobe</a>
-        <a href="#izmjene">11. Izmjene politike</a>
+        <a href="#voditelj" data-va="gdpr.gdpr.3">1. Voditelj obrade</a>
+        <a href="#podaci" data-va="gdpr.gdpr.4">2. Podaci koje prikupljamo</a>
+        <a href="#svrhe" data-va="gdpr.gdpr.5">3. Svrhe i pravne osnove</a>
+        <a href="#rokovi" data-va="gdpr.gdpr.6">4. Rok čuvanja</a>
+        <a href="#primatelji" data-va="gdpr.gdpr.7">5. Primatelji i izvršitelji obrade</a>
+        <a href="#trece" data-va="gdpr.gdpr.8">6. Prijenos izvan EU/EGP-a</a>
+        <a href="#prava" data-va="gdpr.gdpr.9">7. Vaša prava</a>
+        <a href="#sigurnost" data-va="gdpr.gdpr.10">8. Sigurnost podataka</a>
+        <a href="#kolacici" data-va="gdpr.gdpr.11">9. Kolačići i lokalna pohrana</a>
+        <a href="#maloljetnici" data-va="gdpr.gdpr.12">10. Maloljetne osobe</a>
+        <a href="#izmjene" data-va="gdpr.gdpr.13">11. Izmjene politike</a>
       </nav>
 
-      <h2 id="voditelj"><small>01</small>Voditelj obrade</h2>
-      <div class="box"><p>
+      <h2 id="voditelj" data-va="gdpr.gdpr.14" data-va-rich><small>01</small>Voditelj obrade</h2>
+      <div class="box"><p data-va="gdpr.gdpr.15" data-va-rich>
         <strong>Vinum Academicum d.o.o.</strong><br>
         Sjedište: Vukovarska ul. 17, 34000 Požega<br>
         OIB: 68603972982<br>
@@ -246,128 +247,128 @@
         E-pošta: <a href="mailto:bandrlic@ftrr.hr">bandrlic@ftrr.hr</a><br>
         Telefon: <a href="tel:+385995226371">+385 99 522 6371</a>
       </p></div>
-      <p>Sva pitanja o obradi osobnih podataka, kao i zahtjeve za ostvarivanje svojih prava, možete uputiti na gore navedene kontakte.</p>
+      <p data-va="gdpr.gdpr.16">Sva pitanja o obradi osobnih podataka, kao i zahtjeve za ostvarivanje svojih prava, možete uputiti na gore navedene kontakte.</p>
 
-      <h2 id="podaci"><small>02</small>Podaci koje prikupljamo</h2>
-      <p>Prikupljamo isključivo podatke koje nam sami dostavite putem obrazaca na stranici:</p>
+      <h2 id="podaci" data-va="gdpr.gdpr.17" data-va-rich><small>02</small>Podaci koje prikupljamo</h2>
+      <p data-va="gdpr.gdpr.18">Prikupljamo isključivo podatke koje nam sami dostavite putem obrazaca na stranici:</p>
       <ul>
-        <li><strong>Obrazac za kontakt:</strong> ime, prezime, adresa e-pošte, razlog javljanja i sadržaj poruke.</li>
-        <li><strong>Košarica / upit za narudžbu – fizičke osobe:</strong> ime, prezime, adresa e-pošte, broj mobitela, odabrani proizvodi i količine, način preuzimanja i neobvezna napomena.</li>
-        <li><strong>Košarica / upit za narudžbu – pravne osobe:</strong> naziv tvrtke, OIB, adresa sjedišta (ulica i kućni broj, poštanski broj, grad), ime i prezime osobe za kontakt, adresa e-pošte, broj mobitela, odabrani proizvodi i količine, način preuzimanja i neobvezna napomena.</li>
-        <li><strong>Podaci o obradi narudžbe:</strong> status narudžbe, interne napomene vinarije, povijest promjena statusa te evidencija slanja obavijesti e-poštom (vrsta poruke, primatelj, vrijeme i ishod slanja).</li>
-        <li><strong>Podatak o privoli:</strong> evidencija da ste prihvatili ovu Politiku privatnosti prilikom slanja upita te vrijeme zaprimanja upita.</li>
+        <li data-va="gdpr.gdpr.19" data-va-rich><strong>Obrazac za kontakt:</strong> ime, prezime, adresa e-pošte, razlog javljanja i sadržaj poruke.</li>
+        <li data-va="gdpr.gdpr.20" data-va-rich><strong>Košarica / upit za narudžbu – fizičke osobe:</strong> ime, prezime, adresa e-pošte, broj mobitela, odabrani proizvodi i količine, način preuzimanja i neobvezna napomena.</li>
+        <li data-va="gdpr.gdpr.21" data-va-rich><strong>Košarica / upit za narudžbu – pravne osobe:</strong> naziv tvrtke, OIB, adresa sjedišta (ulica i kućni broj, poštanski broj, grad), ime i prezime osobe za kontakt, adresa e-pošte, broj mobitela, odabrani proizvodi i količine, način preuzimanja i neobvezna napomena.</li>
+        <li data-va="gdpr.gdpr.22" data-va-rich><strong>Podaci o obradi narudžbe:</strong> status narudžbe, interne napomene vinarije, povijest promjena statusa te evidencija slanja obavijesti e-poštom (vrsta poruke, primatelj, vrijeme i ishod slanja).</li>
+        <li data-va="gdpr.gdpr.23" data-va-rich><strong>Podatak o privoli:</strong> evidencija da ste prihvatili ovu Politiku privatnosti prilikom slanja upita te vrijeme zaprimanja upita.</li>
       </ul>
-      <p>Na stranici ne naplaćujemo proizvode putem interneta i ne prikupljamo podatke o platnim karticama. Ne prikupljamo posebne kategorije osobnih podataka.</p>
+      <p data-va="gdpr.gdpr.24">Na stranici ne naplaćujemo proizvode putem interneta i ne prikupljamo podatke o platnim karticama. Ne prikupljamo posebne kategorije osobnih podataka.</p>
 
-      <h2 id="svrhe"><small>03</small>Svrhe i pravne osnove obrade</h2>
+      <h2 id="svrhe" data-va="gdpr.gdpr.25" data-va-rich><small>03</small>Svrhe i pravne osnove obrade</h2>
       <div class="tbl"><table>
-        <thead><tr><th>Svrha</th><th>Pravna osnova</th></tr></thead>
+        <thead><tr><th data-va="gdpr.gdpr.26">Svrha</th><th data-va="gdpr.gdpr.27">Pravna osnova</th></tr></thead>
         <tbody>
-          <tr><td>Odgovaranje na upit poslan putem obrasca za kontakt</td><td>Privola ispitanika (čl. 6. st. 1. t. (a) GDPR-a) te legitimni interes za komunikaciju s osobama koje nam se same obrate (t. (f))</td></tr>
-          <tr><td>Obrada upita za narudžbu vina, priprema i potvrda ponude, dogovor o preuzimanju ili dostavi</td><td>Poduzimanje radnji na zahtjev ispitanika prije sklapanja ugovora (čl. 6. st. 1. t. (b) GDPR-a)</td></tr>
-          <tr><td>Ispunjenje ugovora i računovodstvene, porezne i druge zakonske obveze, ako do kupoprodaje dođe</td><td>Poštovanje pravnih obveza voditelja obrade (čl. 6. st. 1. t. (c) GDPR-a)</td></tr>
-          <tr><td>Zaštita pravnih zahtjeva i sigurnost stranice (sprječavanje zlouporabe obrazaca)</td><td>Legitimni interes voditelja obrade (čl. 6. st. 1. t. (f) GDPR-a)</td></tr>
+          <tr><td data-va="gdpr.gdpr.28">Odgovaranje na upit poslan putem obrasca za kontakt</td><td data-va="gdpr.gdpr.29">Privola ispitanika (čl. 6. st. 1. t. (a) GDPR-a) te legitimni interes za komunikaciju s osobama koje nam se same obrate (t. (f))</td></tr>
+          <tr><td data-va="gdpr.gdpr.30">Obrada upita za narudžbu vina, priprema i potvrda ponude, dogovor o preuzimanju ili dostavi</td><td data-va="gdpr.gdpr.31">Poduzimanje radnji na zahtjev ispitanika prije sklapanja ugovora (čl. 6. st. 1. t. (b) GDPR-a)</td></tr>
+          <tr><td data-va="gdpr.gdpr.32">Ispunjenje ugovora i računovodstvene, porezne i druge zakonske obveze, ako do kupoprodaje dođe</td><td data-va="gdpr.gdpr.33">Poštovanje pravnih obveza voditelja obrade (čl. 6. st. 1. t. (c) GDPR-a)</td></tr>
+          <tr><td data-va="gdpr.gdpr.34">Zaštita pravnih zahtjeva i sigurnost stranice (sprječavanje zlouporabe obrazaca)</td><td data-va="gdpr.gdpr.35">Legitimni interes voditelja obrade (čl. 6. st. 1. t. (f) GDPR-a)</td></tr>
         </tbody>
       </table></div>
-      <p>Davanje podataka označenih zvjezdicom je dobrovoljno, ali bez njih nismo u mogućnosti obraditi vaš upit. Vaše podatke ne koristimo za izravni marketing niti za automatizirano donošenje odluka i profiliranje.</p>
+      <p data-va="gdpr.gdpr.36">Davanje podataka označenih zvjezdicom je dobrovoljno, ali bez njih nismo u mogućnosti obraditi vaš upit. Vaše podatke ne koristimo za izravni marketing niti za automatizirano donošenje odluka i profiliranje.</p>
 
-      <h2 id="rokovi"><small>04</small>Rok čuvanja</h2>
+      <h2 id="rokovi" data-va="gdpr.gdpr.37" data-va-rich><small>04</small>Rok čuvanja</h2>
       <ul>
-        <li><strong>Upiti i poruke koji ne rezultiraju narudžbom:</strong> čuvamo ih najdulje 24 mjeseca od zaprimanja, nakon čega se brišu.</li>
-        <li><strong>Narudžbe koje rezultiraju kupoprodajom:</strong> čuvamo ih onoliko dugo koliko to zahtijevaju propisi (osobito računovodstveni i porezni propisi), a nakon toga se brišu.</li>
-        <li><strong>Podaci o privoli:</strong> čuvaju se koliko i pripadajući upit.</li>
+        <li data-va="gdpr.gdpr.38" data-va-rich><strong>Upiti i poruke koji ne rezultiraju narudžbom:</strong> čuvamo ih najdulje 24 mjeseca od zaprimanja, nakon čega se brišu.</li>
+        <li data-va="gdpr.gdpr.39" data-va-rich><strong>Narudžbe koje rezultiraju kupoprodajom:</strong> čuvamo ih onoliko dugo koliko to zahtijevaju propisi (osobito računovodstveni i porezni propisi), a nakon toga se brišu.</li>
+        <li data-va="gdpr.gdpr.40" data-va-rich><strong>Podaci o privoli:</strong> čuvaju se koliko i pripadajući upit.</li>
       </ul>
-      <p>Stavke koje dodate u košaricu pohranjuju se samo u vašem pregledniku (vidi točku 9) i ne šalju se nama sve dok ne pošaljete upit.</p>
+      <p data-va="gdpr.gdpr.41">Stavke koje dodate u košaricu pohranjuju se samo u vašem pregledniku (vidi točku 9) i ne šalju se nama sve dok ne pošaljete upit.</p>
 
-      <h2 id="primatelji"><small>05</small>Primatelji i izvršitelji obrade</h2>
-      <p>Vaše podatke imaju pristup samo ovlaštene osobe voditelja obrade. Kako bismo omogućili rad stranice, koristimo pouzdane pružatelje usluga koji podatke obrađuju isključivo u naše ime i prema našim uputama, na temelju ugovora o obradi podataka (čl. 28. GDPR-a):</p>
+      <h2 id="primatelji" data-va="gdpr.gdpr.42" data-va-rich><small>05</small>Primatelji i izvršitelji obrade</h2>
+      <p data-va="gdpr.gdpr.43">Vaše podatke imaju pristup samo ovlaštene osobe voditelja obrade. Kako bismo omogućili rad stranice, koristimo pouzdane pružatelje usluga koji podatke obrađuju isključivo u naše ime i prema našim uputama, na temelju ugovora o obradi podataka (čl. 28. GDPR-a):</p>
       <ul>
-        <li><strong>Supabase Inc.</strong> – pružatelj usluge baze podataka i autentifikacije administratora, u kojoj se pohranjuju narudžbe i povijest njihove obrade; podaci se pohranjuju na poslužiteljima u regiji Europske unije.</li>
-        <li><strong>Resend, Inc.</strong> – pružatelj usluge slanja e-pošte putem kojeg vinariji stiže obavijest o narudžbi, a vama potvrda primitka te, nakon dogovora, potvrda narudžbe.</li>
-        <li><strong>Pružatelj usluge elektroničke pošte i web-hostinga</strong> – za primanje poruka na adresu imalcic@ftrr.hr te za posluživanje ove stranice.</li>
+        <li data-va="gdpr.gdpr.44" data-va-rich><strong>Supabase Inc.</strong> – pružatelj usluge baze podataka i autentifikacije administratora, u kojoj se pohranjuju narudžbe i povijest njihove obrade; podaci se pohranjuju na poslužiteljima u regiji Europske unije.</li>
+        <li data-va="gdpr.gdpr.45" data-va-rich><strong>Resend, Inc.</strong> – pružatelj usluge slanja e-pošte putem kojeg vinariji stiže obavijest o narudžbi, a vama potvrda primitka te, nakon dogovora, potvrda narudžbe.</li>
+        <li data-va="gdpr.gdpr.46" data-va-rich><strong>Pružatelj usluge elektroničke pošte i web-hostinga</strong> – za primanje poruka na adresu imalcic@ftrr.hr te za posluživanje ove stranice.</li>
       </ul>
-      <p>Podatke ne prodajemo niti ustupamo trećim stranama u marketinške svrhe. Podatke možemo otkriti nadležnim tijelima samo ako smo na to zakonski obvezni.</p>
+      <p data-va="gdpr.gdpr.47">Podatke ne prodajemo niti ustupamo trećim stranama u marketinške svrhe. Podatke možemo otkriti nadležnim tijelima samo ako smo na to zakonski obvezni.</p>
 
-      <h2 id="trece"><small>06</small>Prijenos izvan EU/EGP-a</h2>
-      <p>Pojedini pružatelji usluga (npr. Resend, Inc.) mogu imati sjedište ili infrastrukturu izvan Europskog gospodarskog prostora, osobito u Sjedinjenim Američkim Državama. U tom se slučaju prijenos obavlja uz odgovarajuće zaštitne mjere propisane GDPR-om, kao što su standardne ugovorne klauzule Europske komisije ili odluka o primjerenosti (EU-SAD Okvir za privatnost podataka), gdje je primjenjivo. Na zahtjev vam možemo dati dodatne informacije o primijenjenim zaštitnim mjerama.</p>
+      <h2 id="trece" data-va="gdpr.gdpr.48" data-va-rich><small>06</small>Prijenos izvan EU/EGP-a</h2>
+      <p data-va="gdpr.gdpr.49">Pojedini pružatelji usluga (npr. Resend, Inc.) mogu imati sjedište ili infrastrukturu izvan Europskog gospodarskog prostora, osobito u Sjedinjenim Američkim Državama. U tom se slučaju prijenos obavlja uz odgovarajuće zaštitne mjere propisane GDPR-om, kao što su standardne ugovorne klauzule Europske komisije ili odluka o primjerenosti (EU-SAD Okvir za privatnost podataka), gdje je primjenjivo. Na zahtjev vam možemo dati dodatne informacije o primijenjenim zaštitnim mjerama.</p>
 
-      <h2 id="prava"><small>07</small>Vaša prava</h2>
-      <p>U odnosu na svoje osobne podatke imate sljedeća prava:</p>
+      <h2 id="prava" data-va="gdpr.gdpr.50" data-va-rich><small>07</small>Vaša prava</h2>
+      <p data-va="gdpr.gdpr.51">U odnosu na svoje osobne podatke imate sljedeća prava:</p>
       <ul>
-        <li><strong>pravo na pristup</strong> (čl. 15.) – saznati obrađujemo li vaše podatke i dobiti njihovu kopiju;</li>
-        <li><strong>pravo na ispravak</strong> (čl. 16.) netočnih ili nepotpunih podataka;</li>
-        <li><strong>pravo na brisanje</strong> (čl. 17.) – „pravo na zaborav“, kada za obradu više ne postoji pravna osnova;</li>
-        <li><strong>pravo na ograničenje obrade</strong> (čl. 18.);</li>
-        <li><strong>pravo na prenosivost podataka</strong> (čl. 20.);</li>
-        <li><strong>pravo na prigovor</strong> (čl. 21.) obradi koja se temelji na legitimnom interesu;</li>
-        <li><strong>pravo na povlačenje privole</strong> (čl. 7. st. 3.) u bilo kojem trenutku, bez utjecaja na zakonitost obrade prije povlačenja.</li>
+        <li data-va="gdpr.gdpr.52" data-va-rich><strong>pravo na pristup</strong> (čl. 15.) – saznati obrađujemo li vaše podatke i dobiti njihovu kopiju;</li>
+        <li data-va="gdpr.gdpr.53" data-va-rich><strong>pravo na ispravak</strong> (čl. 16.) netočnih ili nepotpunih podataka;</li>
+        <li data-va="gdpr.gdpr.54" data-va-rich><strong>pravo na brisanje</strong> (čl. 17.) – „pravo na zaborav“, kada za obradu više ne postoji pravna osnova;</li>
+        <li data-va="gdpr.gdpr.55" data-va-rich><strong>pravo na ograničenje obrade</strong> (čl. 18.);</li>
+        <li data-va="gdpr.gdpr.56" data-va-rich><strong>pravo na prenosivost podataka</strong> (čl. 20.);</li>
+        <li data-va="gdpr.gdpr.57" data-va-rich><strong>pravo na prigovor</strong> (čl. 21.) obradi koja se temelji na legitimnom interesu;</li>
+        <li data-va="gdpr.gdpr.58" data-va-rich><strong>pravo na povlačenje privole</strong> (čl. 7. st. 3.) u bilo kojem trenutku, bez utjecaja na zakonitost obrade prije povlačenja.</li>
       </ul>
-      <p>Zahtjev možete poslati na <a href="mailto:irengel@ftrr.hr">irengel@ftrr.hr</a>. Odgovorit ćemo vam bez nepotrebnog odgađanja, a najkasnije u roku od mjesec dana od primitka zahtjeva. Radi zaštite vaših podataka možemo zatražiti dodatne informacije potrebne za potvrdu vašeg identiteta.</p>
-      <p>Ako smatrate da se vaši podaci obrađuju protivno propisima, imate pravo podnijeti pritužbu nadzornom tijelu: <strong>Agencija za zaštitu osobnih podataka (AZOP)</strong>, Selska cesta 112a, 10000 Zagreb, <a href="https://azop.hr" target="_blank" rel="noopener">azop.hr</a>.</p>
+      <p data-va="gdpr.gdpr.59" data-va-rich>Zahtjev možete poslati na <a href="mailto:irengel@ftrr.hr">irengel@ftrr.hr</a>. Odgovorit ćemo vam bez nepotrebnog odgađanja, a najkasnije u roku od mjesec dana od primitka zahtjeva. Radi zaštite vaših podataka možemo zatražiti dodatne informacije potrebne za potvrdu vašeg identiteta.</p>
+      <p data-va="gdpr.gdpr.60" data-va-rich>Ako smatrate da se vaši podaci obrađuju protivno propisima, imate pravo podnijeti pritužbu nadzornom tijelu: <strong>Agencija za zaštitu osobnih podataka (AZOP)</strong>, Selska cesta 112a, 10000 Zagreb, <a href="https://azop.hr" target="_blank" rel="noopener">azop.hr</a>.</p>
 
-      <h2 id="sigurnost"><small>08</small>Sigurnost podataka</h2>
-      <p>Primjenjujemo odgovarajuće tehničke i organizacijske mjere zaštite: šifrirani prijenos podataka (HTTPS/TLS), pristup bazi podataka ograničen na ovlaštene osobe, zabranu javnog čitanja i upisa u bazu te validaciju unosa na poslužitelju. Unatoč tome, nijedan način prijenosa podataka internetom nije u potpunosti siguran, pa ne možemo jamčiti apsolutnu sigurnost.</p>
+      <h2 id="sigurnost" data-va="gdpr.gdpr.61" data-va-rich><small>08</small>Sigurnost podataka</h2>
+      <p data-va="gdpr.gdpr.62">Primjenjujemo odgovarajuće tehničke i organizacijske mjere zaštite: šifrirani prijenos podataka (HTTPS/TLS), pristup bazi podataka ograničen na ovlaštene osobe, zabranu javnog čitanja i upisa u bazu te validaciju unosa na poslužitelju. Unatoč tome, nijedan način prijenosa podataka internetom nije u potpunosti siguran, pa ne možemo jamčiti apsolutnu sigurnost.</p>
 
-      <h2 id="kolacici"><small>09</small>Kolačići i lokalna pohrana</h2>
-      <p>Ova stranica ne koristi analitičke, oglašivačke ni druge kolačiće za praćenje. Koristimo samo nužnu pohranu u vašem pregledniku:</p>
+      <h2 id="kolacici" data-va="gdpr.gdpr.63" data-va-rich><small>09</small>Kolačići i lokalna pohrana</h2>
+      <p data-va="gdpr.gdpr.64">Ova stranica ne koristi analitičke, oglašivačke ni druge kolačiće za praćenje. Koristimo samo nužnu pohranu u vašem pregledniku:</p>
       <ul>
-        <li><strong>sessionStorage (va_punoljetan):</strong> pamti da ste potvrdili punoljetnost tijekom trenutne posjete; briše se zatvaranjem preglednika.</li>
-        <li><strong>sessionStorage (va_obrazac_v1, va_idem_v1):</strong> privremeno čuva uneseno u obrazac narudžbe (kako ne biste ponovno upisivali podatke ako se vratite na prethodni korak) te tehnički identifikator koji sprječava dvostruko slanje iste narudžbe. Podaci ostaju samo u vašem pregledniku, brišu se zatvaranjem kartice ili nakon uspješnog slanja.</li>
-        <li><strong>localStorage (va_kosarica_v1):</strong> pamti sadržaj vaše košarice (odabrana vina i količine) kako ne biste izgubili odabir pri prelasku između stranica. Ne sadrži osobne podatke i možete ga obrisati u postavkama preglednika. Nakon uspješnog slanja narudžbe košarica se prazni.</li>
+        <li data-va="gdpr.gdpr.65" data-va-rich><strong>sessionStorage (va_punoljetan):</strong> pamti da ste potvrdili punoljetnost tijekom trenutne posjete; briše se zatvaranjem preglednika.</li>
+        <li data-va="gdpr.gdpr.66" data-va-rich><strong>sessionStorage (va_obrazac_v1, va_idem_v1):</strong> privremeno čuva uneseno u obrazac narudžbe (kako ne biste ponovno upisivali podatke ako se vratite na prethodni korak) te tehnički identifikator koji sprječava dvostruko slanje iste narudžbe. Podaci ostaju samo u vašem pregledniku, brišu se zatvaranjem kartice ili nakon uspješnog slanja.</li>
+        <li data-va="gdpr.gdpr.67" data-va-rich><strong>localStorage (va_kosarica_v1):</strong> pamti sadržaj vaše košarice (odabrana vina i količine) kako ne biste izgubili odabir pri prelasku između stranica. Ne sadrži osobne podatke i možete ga obrisati u postavkama preglednika. Nakon uspješnog slanja narudžbe košarica se prazni.</li>
       </ul>
-      <p>Stranica učitava web-fontove s poslužitelja Google Fonts (Google Ireland Ltd.), pri čemu Google može obraditi vašu IP adresu radi isporuke fonta. Poveznice na društvene mreže (Facebook, Instagram) vode na vanjske stranice čije politike privatnosti nismo u mogućnosti kontrolirati.</p>
+      <p data-va="gdpr.gdpr.68">Stranica učitava web-fontove s poslužitelja Google Fonts (Google Ireland Ltd.), pri čemu Google može obraditi vašu IP adresu radi isporuke fonta. Poveznice na društvene mreže (Facebook, Instagram) vode na vanjske stranice čije politike privatnosti nismo u mogućnosti kontrolirati.</p>
 
-      <h2 id="maloljetnici"><small>10</small>Maloljetne osobe</h2>
-      <p>Stranica sadrži informacije o alkoholnim proizvodima i namijenjena je isključivo osobama starijim od 18 godina. Svjesno ne prikupljamo osobne podatke maloljetnih osoba. Ako saznamo da su nam dostavljeni takvi podaci, bez odgađanja ćemo ih izbrisati.</p>
+      <h2 id="maloljetnici" data-va="gdpr.gdpr.69" data-va-rich><small>10</small>Maloljetne osobe</h2>
+      <p data-va="gdpr.gdpr.70">Stranica sadrži informacije o alkoholnim proizvodima i namijenjena je isključivo osobama starijim od 18 godina. Svjesno ne prikupljamo osobne podatke maloljetnih osoba. Ako saznamo da su nam dostavljeni takvi podaci, bez odgađanja ćemo ih izbrisati.</p>
 
-      <h2 id="izmjene"><small>11</small>Izmjene ove politike</h2>
-      <p>Ovu Politiku privatnosti možemo povremeno izmijeniti, osobito zbog promjena propisa ili usluga na stranici. Aktualna verzija uvijek je objavljena na ovoj stranici, uz datum zadnjeg ažuriranja.</p>
+      <h2 id="izmjene" data-va="gdpr.gdpr.71" data-va-rich><small>11</small>Izmjene ove politike</h2>
+      <p data-va="gdpr.gdpr.72">Ovu Politiku privatnosti možemo povremeno izmijeniti, osobito zbog promjena propisa ili usluga na stranici. Aktualna verzija uvijek je objavljena na ovoj stranici, uz datum zadnjeg ažuriranja.</p>
     </div>
   </section>
 
-  <footer class="site-footer">
+  <footer class="site-footer" data-va-region="g.footer">
     <div class="site-footer-main">
       <div class="site-footer-inner">
         <a href="index.html" class="footer-logo" aria-label="Vinum Academicum">
-          <img src="assets/img/vinumlogobijeli.svg" alt="Vinum Academicum">
+          <img src="assets/img/vinumlogobijeli.svg" alt="Vinum Academicum" data-va-img="g.logo">
         </a>
-        <p class="site-footer-tagline">Vina rođena na obroncima Papuka, stvorena strpljenjem, s poštovanjem prema zavičaju i vremenu.</p>
+        <p class="site-footer-tagline" data-va="g.footer.vina-ro-ena-na-obroncima-papuka-stvo">Vina rođena na obroncima Papuka, stvorena strpljenjem, s poštovanjem prema zavičaju i vremenu.</p>
 
         <nav class="footer-nav">
-          <a href="index.html#nasa-prica">Naša priča</a>
-          <a href="index.html#terroir">Terroir</a>
-          <a href="index.html#kolekcija-vina">Kolekcija vina</a>
-          <a href="index.html#rudinske-glave">Rudinske glave</a>
-          <a href="kosarica.html">Košarica</a>
-          <a href="kontakt.html">Kontakt</a>
-          <a href="gdpr.html">Privatnost</a>
+          <a href="index.html#nasa-prica" data-va="g.footer.nasa-prica">Naša priča</a>
+          <a href="index.html#terroir" data-va="g.footer.terroir">Terroir</a>
+          <a href="index.html#kolekcija-vina" data-va="g.footer.kolekcija-vina">Kolekcija vina</a>
+          <a href="index.html#rudinske-glave" data-va="g.footer.rudinske-glave">Rudinske glave</a>
+          <a href="kosarica.html" data-va="g.footer.kosarica">Košarica</a>
+          <a href="kontakt.html" data-va="g.footer.kontakt">Kontakt</a>
+          <a href="gdpr.html" data-va="g.footer.privatnost">Privatnost</a>
         </nav>
 
         <div class="footer-line"></div>
 
         <div class="site-footer-grid">
           <div class="footer-col">
-            <h3>Vinum Academium d.o.o.</h3>
-            <p>Vukovarska 17, 34000 Požega</p>
-            <p>OIB: 68603972982</p>
+            <h3 data-va="g.footer.vinum-academium-d-o-o">Vinum Academium d.o.o.</h3>
+            <p data-va="g.footer.vukovarska-17-34000-pozega">Vukovarska 17, 34000 Požega</p>
+            <p data-va="g.footer.oib-68603972982">OIB: 68603972982</p>
           </div>
 
           <div class="footer-col">
-            <h3>Podrum</h3>
-            <p>34335 Podgorje</p>
-            <p>45.4447° N, 17.7836° E</p>
+            <h3 data-va="g.footer.podrum">Podrum</h3>
+            <p data-va="g.footer.34335-podgorje">34335 Podgorje</p>
+            <p data-va="g.footer.45-4447-n-17-7836-e">45.4447° N, 17.7836° E</p>
           </div>
 
           <div class="footer-col">
-            <h3>Kontakt</h3>
-            <a href="tel:+38534621621">+385 (0)34 621 621</a>
-            <a href="mailto:imalcic@ftrr.hr">imalcic@ftrr.hr</a>
+            <h3 data-va="g.footer.kontakt-2">Kontakt</h3>
+            <a href="tel:+38534621621" data-va="g.footer.385-0-34-621-621" data-va-link>+385 (0)34 621 621</a>
+            <a href="mailto:imalcic@ftrr.hr" data-va="g.footer.imalcic-ftrr-hr" data-va-link>imalcic@ftrr.hr</a>
           </div>
         </div>
 
         <div class="site-footer-socials">
-          <a href="https://web.facebook.com/p/Vinum-Academicum-61573366985197/?_rdc=1&amp;_rdr" target="_blank" rel="noopener" aria-label="Facebook" class="icon-fb">f</a>
-          <a href="https://www.instagram.com/vinumacademicum/" target="_blank" rel="noopener" aria-label="Instagram">
+          <a href="https://web.facebook.com/p/Vinum-Academicum-61573366985197/?_rdc=1&amp;_rdr" target="_blank" rel="noopener" aria-label="Facebook" class="icon-fb" data-va-href="g.footer.facebook">f</a>
+          <a href="https://www.instagram.com/vinumacademicum/" target="_blank" rel="noopener" aria-label="Instagram" data-va-href="g.footer.instagram">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <mask id="ig-mask-footer"><rect x="0" y="0" width="24" height="24" fill="#fff"/><circle cx="12" cy="12" r="4" fill="#000"/><circle cx="17.3" cy="6.7" r="1.2" fill="#000"/></mask>
               <rect x="2" y="2" width="20" height="20" rx="6" fill="currentColor" mask="url(#ig-mask-footer)"/>
@@ -378,8 +379,8 @@
       </div>
     </div>
     <div class="site-footer-bottom">
-      <span>© Vinum Academicum. Sva prava pridržana.</span>
-      <span>Zabranjeno konzumiranje alkohola mlađima od 18 godina. Konzumirajte odgovorno.</span>
+      <span data-va="g.footer.vinum-academicum-sva-prava-pridrzana">© Vinum Academicum. Sva prava pridržana.</span>
+      <span data-va="g.footer.zabranjeno-konzumiranje-alkohola-mla">Zabranjeno konzumiranje alkohola mlađima od 18 godina. Konzumirajte odgovorno.</span>
     </div>
   </footer>
 

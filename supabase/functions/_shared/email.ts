@@ -79,7 +79,7 @@ function layout(cfg: Cfg, opt: { preheader: string; kicker: string; badge?: stri
   ${opt.inner}
   <tr><td align="center" style="background:#000000;padding:22px 20px;font-size:10px;line-height:1.9;letter-spacing:1.5px;color:#8a8a8a;text-transform:uppercase;">
     Vinum Academicum d.o.o. &middot; ${WINERY.hq}<br>
-    <a href="tel:+385995226371" style="color:#8a8a8a;text-decoration:none;">${WINERY.phone}</a> &middot; <a href="mailto:${WINERY.email}" style="color:#8a8a8a;text-decoration:none;">${WINERY.email}</a>
+    <a href="tel:+385992710088" style="color:#8a8a8a;text-decoration:none;">${WINERY.phone}</a> &middot; <a href="mailto:${WINERY.email}" style="color:#8a8a8a;text-decoration:none;">${WINERY.email}</a>
   </td></tr>
 </table></td></tr></table></body></html>`;
 }
@@ -123,7 +123,7 @@ export function customerReceiptEmail(o: Order, cfg: Cfg): { subject: string; htm
     section(`${label("Vaša narudžba")}${itemsTable(o)}`, 30) +
     section(`${label("Preuzimanje")}<div style="font-size:13px;line-height:1.75;color:#494949;">${esc(pickupText(o.pickup_method))}</div>`, 26) +
     (o.customer_note ? note("Vaša napomena", o.customer_note) : "") +
-    section(`<div style="font-size:12px;line-height:1.8;color:#868686;border-top:1px solid #ececec;padding:18px 0 34px;">Ako imate pitanja, nazovite nas na <a href="tel:+385995226371" style="color:#1a1a1a;">${WINERY.phone}</a> ili nam pišite na <a href="mailto:${WINERY.email}" style="color:#1a1a1a;">${WINERY.email}</a>. Ova poruka ne predstavlja potvrdu narudžbe ni obvezujuću ponudu.</div>`, 30);
+    section(`<div style="font-size:12px;line-height:1.8;color:#868686;border-top:1px solid #ececec;padding:18px 0 34px;">Ako imate pitanja, nazovite nas na <a href="tel:+385992710088" style="color:#1a1a1a;">${WINERY.phone}</a> ili nam pišite na <a href="mailto:${WINERY.email}" style="color:#1a1a1a;">${WINERY.email}</a>. Ova poruka ne predstavlja potvrdu narudžbe ni obvezujuću ponudu.</div>`, 30);
   return { subject: `[Vinum Academicum] Zaprimili smo vašu narudžbu #${o.order_number}`, html: layout(cfg, { preheader: `Narudžba ${o.order_number} je zaprimljena.`, kicker: "Potvrda primitka", inner }) };
 }
 
@@ -135,7 +135,7 @@ export function customerConfirmationEmail(o: Order, cfg: Cfg): { subject: string
     section(`${label("Dogovorena narudžba")}${itemsTable(o)}`, 30) +
     section(`${label("Preuzimanje")}<div style="font-size:13px;line-height:1.75;color:#494949;">${esc(pickupText(o.pickup_method))}</div>`, 26) +
     (o.final_message ? note("Poruka vinarije", o.final_message) : "") +
-    section(`<div style="font-size:12px;line-height:1.8;color:#868686;border-top:1px solid #ececec;padding:18px 0 34px;">Za sva pitanja nazovite nas na <a href="tel:+385995226371" style="color:#1a1a1a;">${WINERY.phone}</a> ili pišite na <a href="mailto:${WINERY.email}" style="color:#1a1a1a;">${WINERY.email}</a>. Hvala vam na povjerenju.</div>`, 30);
+    section(`<div style="font-size:12px;line-height:1.8;color:#868686;border-top:1px solid #ececec;padding:18px 0 34px;">Za sva pitanja nazovite nas na <a href="tel:+385992710088" style="color:#1a1a1a;">${WINERY.phone}</a> ili pišite na <a href="mailto:${WINERY.email}" style="color:#1a1a1a;">${WINERY.email}</a>. Hvala vam na povjerenju.</div>`, 30);
   return { subject: `[Vinum Academicum] Potvrda narudžbe #${o.order_number}`, html: layout(cfg, { preheader: `Vaša narudžba ${o.order_number} je potvrđena.`, kicker: "Potvrda narudžbe", badge: "Potvrđeno", inner }) };
 }
 
@@ -145,7 +145,7 @@ export function customerRejectionEmail(o: Order, cfg: Cfg): { subject: string; h
     section(`<div style="font-family:Georgia,'Times New Roman',serif;font-size:26px;color:#1a1a1a;">Poštovani/a ${esc(contactName(o))},</div>
       <p style="font-size:14px;line-height:1.8;color:#494949;margin:16px 0 0;">zahvaljujemo vam na interesu za naša vina. Nažalost, narudžbu <b>${esc(o.order_number)}</b> ovaj put nismo u mogućnosti realizirati.</p>`, 34) +
     (o.rejection_reason ? note("Poruka vinarije", o.rejection_reason) : "") +
-    section(`<div style="font-size:12px;line-height:1.8;color:#868686;border-top:1px solid #ececec;padding:18px 0 34px;">Rado ćemo vam pomoći oko nove narudžbe. Nazovite nas na <a href="tel:+385995226371" style="color:#1a1a1a;">${WINERY.phone}</a> ili pišite na <a href="mailto:${WINERY.email}" style="color:#1a1a1a;">${WINERY.email}</a>.</div>`, 30);
+    section(`<div style="font-size:12px;line-height:1.8;color:#868686;border-top:1px solid #ececec;padding:18px 0 34px;">Rado ćemo vam pomoći oko nove narudžbe. Nazovite nas na <a href="tel:+385992710088" style="color:#1a1a1a;">${WINERY.phone}</a> ili pišite na <a href="mailto:${WINERY.email}" style="color:#1a1a1a;">${WINERY.email}</a>.</div>`, 30);
   return { subject: `[Vinum Academicum] Obavijest o narudžbi #${o.order_number}`, html: layout(cfg, { preheader: `Obavijest o narudžbi ${o.order_number}.`, kicker: "Obavijest o narudžbi", inner }) };
 }
 

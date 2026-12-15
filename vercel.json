@@ -1,5 +1,9 @@
 {
   "redirects": [
-    { "source": "/admin", "destination": "/admin/", "permanent": false }
+    { "source": "/admin", "destination": "/admin/", "permanent": false },
+    { "source": "/supabase", "destination": "/", "permanent": false },
+    { "source": "/supabase/:path*", "destination": "/", "permanent": false },
+    { "source": "/docs", "destination": "/", "permanent": false },
+    { "source": "/docs/:path*", "destination": "/", "permanent": false }
   ]
 }

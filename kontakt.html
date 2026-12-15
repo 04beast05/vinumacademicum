@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vinum Academicum</title>
+<title data-va="kontakt.meta.1">Vinum Academicum</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
@@ -12,33 +12,34 @@
 <style>
   
 </style>
+<script src="assets/cms.js"></script>
 </head>
 <body>
 
   <!-- ---------- PROVJERA PUNOLJETNOSTI ---------- -->
-  <div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Provjera punoljetnosti">
+  <div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Provjera punoljetnosti" data-va-region="g.age">
     <div class="age-gate-inner">
-      <img class="age-gate-logo" src="assets/img/vinumlogobijeli.svg" alt="Vinum Academicum">
-      <h2 class="age-gate-title">Unesite datum rođenja</h2>
-      <p class="age-gate-text">Ova stranica sadrži informacije o alkoholnim proizvodima te je namijenjena isključivo osobama starijim od 18 godina.</p>
+      <img class="age-gate-logo" src="assets/img/vinumlogobijeli.svg" alt="Vinum Academicum" data-va-img="g.logo">
+      <h2 class="age-gate-title" data-va="g.age.unesite-datum-ro-enja">Unesite datum rođenja</h2>
+      <p class="age-gate-text" data-va="g.age.ova-stranica-sadrzi-informacije-o-al">Ova stranica sadrži informacije o alkoholnim proizvodima te je namijenjena isključivo osobama starijim od 18 godina.</p>
       <form class="age-gate-form" id="ageGateForm" novalidate autocomplete="off">
         <div class="age-gate-fields">
-          <label class="age-gate-field"><span>Dan</span><input type="text" id="ageDay" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="DD" aria-label="Dan rođenja"></label>
-          <label class="age-gate-field"><span>Mjesec</span><input type="text" id="ageMonth" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="MM" aria-label="Mjesec rođenja"></label>
-          <label class="age-gate-field age-gate-field--year"><span>Godina</span><input type="text" id="ageYear" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="GGGG" aria-label="Godina rođenja"></label>
+          <label class="age-gate-field"><span data-va="g.age.dan">Dan</span><input type="text" id="ageDay" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="DD" aria-label="Dan rođenja" data-va-ph="g.age.dd"></label>
+          <label class="age-gate-field"><span data-va="g.age.mjesec">Mjesec</span><input type="text" id="ageMonth" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="MM" aria-label="Mjesec rođenja" data-va-ph="g.age.mm"></label>
+          <label class="age-gate-field age-gate-field--year"><span data-va="g.age.godina">Godina</span><input type="text" id="ageYear" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="GGGG" aria-label="Godina rođenja" data-va-ph="g.age.gggg"></label>
         </div>
         <p class="age-gate-error" id="ageGateError" role="alert" aria-live="polite"></p>
         <div class="age-gate-actions">
-          <button type="submit" class="btn btn-light age-gate-btn" id="ageGateSubmit">Nastavi</button>
+          <button type="submit" class="btn btn-light age-gate-btn" id="ageGateSubmit" data-va="g.age.nastavi">Nastavi</button>
         </div>
       </form>
-      <p class="age-gate-note">Zabranjeno konzumiranje alkohola mlađima od 18 godina. Konzumirajte odgovorno.</p>
+      <p class="age-gate-note" data-va="g.age.zabranjeno-konzumiranje-alkohola-mla">Zabranjeno konzumiranje alkohola mlađima od 18 godina. Konzumirajte odgovorno.</p>
     </div>
   </div>
-  <div class="age-gate-blocked" id="ageGateBlocked" aria-hidden="true">
+  <div class="age-gate-blocked" id="ageGateBlocked" aria-hidden="true" data-va-region="g.age">
     <div class="age-gate-blocked-inner">
-      <p>Nažalost, sadržaj ove stranice namijenjen je isključivo osobama starijim od 18 godina.</p>
-      <a href="https://www.google.com/" class="btn btn-light age-gate-btn">Napusti stranicu</a>
+      <p data-va="g.age.nazalost-sadrzaj-ove-stranice-namije">Nažalost, sadržaj ove stranice namijenjen je isključivo osobama starijim od 18 godina.</p>
+      <a href="https://www.google.com/" class="btn btn-light age-gate-btn" data-va="g.age.napusti-stranicu" data-va-link>Napusti stranicu</a>
     </div>
   </div>
   <script>
@@ -132,15 +133,15 @@
     })();
   </script>
 
-  <nav class="navbar">
+  <nav class="navbar" data-va-region="g.nav">
     <a href="index.html" class="nav-logo" aria-label="Vinum Academicum">
-      <img src="assets/img/vinumlogobijeli.svg" alt="Vinum Academicum">
+      <img src="assets/img/vinumlogobijeli.svg" alt="Vinum Academicum" data-va-img="g.logo">
     </a>
     <div class="nav-right">
       <ul class="nav-links">
-        <li><a href="index.html#nasa-prica">Naša priča</a></li>
-        <li><a href="index.html#terroir">Terroir</a></li>
-        <li><a href="index.html#kolekcija-vina">Kolekcija vina</a></li>
+        <li><a href="index.html#nasa-prica" data-va="g.nav.nasa-prica">Naša priča</a></li>
+        <li><a href="index.html#terroir" data-va="g.nav.terroir">Terroir</a></li>
+        <li><a href="index.html#kolekcija-vina" data-va="g.nav.kolekcija-vina">Kolekcija vina</a></li>
       </ul>
       <div class="menu-icon" id="menuToggle" aria-label="Meni" aria-expanded="false" role="button" tabindex="0">
         <span></span>
@@ -150,12 +151,12 @@
     </div>
   </nav>
 
-  <div class="site-menu" id="siteMenu" aria-hidden="true">
+  <div class="site-menu" id="siteMenu" aria-hidden="true" data-va-region="g.menu">
     <div class="site-menu-overlay" data-menu-close></div>
     <div class="site-menu-panel">
       <div class="site-menu-head">
         <a href="index.html" class="site-menu-logo" aria-label="Vinum Academicum">
-          <img src="assets/img/vinumlogobijeli.svg" alt="Vinum Academicum">
+          <img src="assets/img/vinumlogobijeli.svg" alt="Vinum Academicum" data-va-img="g.logo">
         </a>
         <button class="site-menu-close" type="button" aria-label="Zatvori izbornik" data-menu-close>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 L19 19 M19 5 L5 19" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
@@ -163,20 +164,20 @@
       </div>
 
       <nav class="site-menu-links">
-        <a href="index.html#nasa-prica" data-menu-close>Naša priča</a>
-        <a href="index.html#terroir" data-menu-close>Terroir</a>
-        <a href="index.html#kolekcija-vina" data-menu-close>Kolekcija vina</a>
-        <a href="index.html#rudinske-glave" data-menu-close>Rudinske glave</a>
-        <a href="index.html#posjetite-nas" data-menu-close>Posjetite nas</a>
-        <a href="index.html#posjetite-nas" data-menu-close>Novosti</a>
-        <a href="kosarica.html" data-menu-close>Košarica</a>
+        <a href="index.html#nasa-prica" data-menu-close data-va="g.menu.nasa-prica">Naša priča</a>
+        <a href="index.html#terroir" data-menu-close data-va="g.menu.terroir">Terroir</a>
+        <a href="index.html#kolekcija-vina" data-menu-close data-va="g.menu.kolekcija-vina">Kolekcija vina</a>
+        <a href="index.html#rudinske-glave" data-menu-close data-va="g.menu.rudinske-glave">Rudinske glave</a>
+        <a href="index.html#posjetite-nas" data-menu-close data-va="g.menu.posjetite-nas">Posjetite nas</a>
+        <a href="index.html#posjetite-nas" data-menu-close data-va="g.menu.novosti">Novosti</a>
+        <a href="kosarica.html" data-menu-close data-va="g.menu.kosarica">Košarica</a>
       </nav>
 
       <div class="site-menu-bottom">
-        <a href="kosarica.html" class="site-menu-cta">Kupi naše vino</a>
+        <a href="kosarica.html" class="site-menu-cta" data-va="g.menu.kupi-nase-vino">Kupi naše vino</a>
         <div class="site-menu-socials">
-          <a href="https://web.facebook.com/p/Vinum-Academicum-61573366985197/?_rdc=1&amp;_rdr" target="_blank" rel="noopener" aria-label="Facebook" class="icon-fb">f</a>
-          <a href="https://www.instagram.com/vinumacademicum/" target="_blank" rel="noopener" aria-label="Instagram">
+          <a href="https://web.facebook.com/p/Vinum-Academicum-61573366985197/?_rdc=1&amp;_rdr" target="_blank" rel="noopener" aria-label="Facebook" class="icon-fb" data-va-href="g.menu.facebook">f</a>
+          <a href="https://www.instagram.com/vinumacademicum/" target="_blank" rel="noopener" aria-label="Instagram" data-va-href="g.menu.instagram">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <mask id="ig-mask-menu"><rect x="0" y="0" width="24" height="24" fill="#fff"/><circle cx="12" cy="12" r="4" fill="#000"/><circle cx="17.3" cy="6.7" r="1.2" fill="#000"/></mask>
               <rect x="2" y="2" width="20" height="20" rx="6" fill="currentColor" mask="url(#ig-mask-menu)"/>
@@ -189,54 +190,54 @@
   </div>
 
 
-  <section class="kontakt-hero">
+  <section class="kontakt-hero" data-va-bg="kontakt.kontakt-hero.bg1" data-va-section="kontakt.kontakt-hero">
     <div class="kontakt-hero-copy">
-      <h1>Kontaktirajte nas</h1>
-      <p>Za kupovinu vina, obilazak naših vinograda ili dodatne informacije, slobodno nam se obratite ili nas posjetite na navedenim lokacijama.</p>
+      <h1 data-va="kontakt.kontakt-hero.1">Kontaktirajte nas</h1>
+      <p data-va="kontakt.kontakt-hero.2">Za kupovinu vina, obilazak naših vinograda ili dodatne informacije, slobodno nam se obratite ili nas posjetite na navedenim lokacijama.</p>
     </div>
   </section>
 
-  <section class="kontakt">
+  <section class="kontakt" data-va-section="kontakt.kontakt">
     <div class="kontakt-inner">
       <div class="kontakt-lijevo">
-        <h2>Javite nam se, stojimo vam na raspolaganju</h2>
+        <h2 data-va="kontakt.kontakt.1">Javite nam se, stojimo vam na raspolaganju</h2>
 
         <div class="kontakt-blok">
-          <h3>Voditelj podruma</h3>
-          <a>Ivan Malčić, mag.ing.agr.</a>
-          <a href="mailto:imalcic@ftrr.hr">imalcic@ftrr.hr</a>
-          <a href="tel:+385992710088">+385 99 271 0088</a>
+          <h3 data-va="kontakt.kontakt.2">Voditelj podruma</h3>
+          <a data-va="kontakt.kontakt.3">Ivan Malčić, mag.ing.agr.</a>
+          <a href="mailto:imalcic@ftrr.hr" data-va="kontakt.kontakt.4" data-va-link>imalcic@ftrr.hr</a>
+          <a href="tel:+385992710088" data-va="kontakt.kontakt.5" data-va-link>+385 99 271 0088</a>
         </div>
 
         <div class="kontakt-blok">
-          <h3>Uprava</h3>
-          <a>doc. dr. sc. Berislav Andrlić</a>
-          <a href="mailto:bandrlic@ftrr.hr">bandrlic@ftrr.hr</a>
-          <a href="tel:+385995226371">+385 99 522 6371</a>
+          <h3 data-va="kontakt.kontakt.6">Uprava</h3>
+          <a data-va="kontakt.kontakt.7">doc. dr. sc. Berislav Andrlić</a>
+          <a href="mailto:bandrlic@ftrr.hr" data-va="kontakt.kontakt.8" data-va-link>bandrlic@ftrr.hr</a>
+          <a href="tel:+385995226371" data-va="kontakt.kontakt.9" data-va-link>+385 99 522 6371</a>
         </div>
 
         <div class="kontakt-blok">
-          <h3>Trgovina</h3>
-          <p>Cehovska ul. 1, 34000 Požega</p>
+          <h3 data-va="kontakt.kontakt.10">Trgovina</h3>
+          <p data-va="kontakt.kontakt.11">Cehovska ul. 1, 34000 Požega</p>
           <br>
-          <h3>RADNO VRIJEME TRGOVINE</h3>
-          <p>Ponedjeljak–Petak: 08:00–16:00</p>
-          <p>Subota: 08:00–13:00</p>
-          <p>Nedjelja: ZATVORENO</p>
+          <h3 data-va="kontakt.kontakt.12">RADNO VRIJEME TRGOVINE</h3>
+          <p data-va="kontakt.kontakt.13">Ponedjeljak–Petak: 08:00–16:00</p>
+          <p data-va="kontakt.kontakt.14">Subota: 08:00–13:00</p>
+          <p data-va="kontakt.kontakt.15">Nedjelja: ZATVORENO</p>
           
         </div>
 
         <div class="kontakt-blok">
-          <h3>Sjedište tvrtke</h3>
-          <p>Vukovarska ul. 17, 34000 Požega</p>
-          <p>OIB: 68603972982</p>
+          <h3 data-va="kontakt.kontakt.16">Sjedište tvrtke</h3>
+          <p data-va="kontakt.kontakt.17">Vukovarska ul. 17, 34000 Požega</p>
+          <p data-va="kontakt.kontakt.18">OIB: 68603972982</p>
         </div>
 
         <div class="kontakt-blok">
-          <h3>Zapratite nas</h3>
+          <h3 data-va="kontakt.kontakt.19">Zapratite nas</h3>
           <div class="kontakt-socials">
-            <a href="https://web.facebook.com/p/Vinum-Academicum-61573366985197/?_rdc=1&amp;_rdr" target="_blank" rel="noopener" aria-label="Facebook">f</a>
-            <a href="https://www.instagram.com/vinumacademicum/" target="_blank" rel="noopener" aria-label="Instagram">
+            <a href="https://web.facebook.com/p/Vinum-Academicum-61573366985197/?_rdc=1&amp;_rdr" target="_blank" rel="noopener" aria-label="Facebook" data-va="kontakt.kontakt.20" data-va-link>f</a>
+            <a href="https://www.instagram.com/vinumacademicum/" target="_blank" rel="noopener" aria-label="Instagram" data-va-href="kontakt.kontakt.link1">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <mask id="ig-mask-kontakt"><rect x="0" y="0" width="24" height="24" fill="#fff"/><circle cx="12" cy="12" r="4" fill="#000"/><circle cx="17.3" cy="6.7" r="1.2" fill="#000"/></mask>
                 <rect x="2" y="2" width="20" height="20" rx="6" fill="currentColor" mask="url(#ig-mask-kontakt)"/>
@@ -250,64 +251,64 @@
       <div class="kontakt-desno">
         <form class="kontakt-form" id="kontaktForm" novalidate>
           <div class="kontakt-red">
-            <input type="text" name="ime" placeholder="Ime*" required>
-            <input type="text" name="prezime" placeholder="Prezime*" required>
+            <input type="text" name="ime" placeholder="Ime*" required data-va-ph="kontakt.kontakt.ph1">
+            <input type="text" name="prezime" placeholder="Prezime*" required data-va-ph="kontakt.kontakt.ph2">
           </div>
-          <input type="email" name="email" placeholder="Email adresa*" required>
-          <input type="text" name="razlog" placeholder="Razlog javljanja* (Informacije, kupnja vina, posjete itd.)" required>
+          <input type="email" name="email" placeholder="Email adresa*" required data-va-ph="kontakt.kontakt.ph3">
+          <input type="text" name="razlog" placeholder="Razlog javljanja* (Informacije, kupnja vina, posjete itd.)" required data-va-ph="kontakt.kontakt.ph4">
           <textarea name="poruka" placeholder="Vaša poruka*" required></textarea>
         </form>
 
-        <p class="kontakt-napomena">Slanjem ovog obrasca potvrdno pristajete na obradu vaših osobnih podataka u svrhu odgovaranja na vaš upit. Vaši se podaci pohranjuju povjerljivo i neće biti dijeljeni s trećim stranama niti korišteni u druge svrhe. Više informacija pronađite u <a href="gdpr.html" style="text-decoration:underline;color:inherit">Politici privatnosti</a>.</p>
+        <p class="kontakt-napomena" data-va="kontakt.kontakt.21" data-va-rich>Slanjem ovog obrasca potvrdno pristajete na obradu vaših osobnih podataka u svrhu odgovaranja na vaš upit. Vaši se podaci pohranjuju povjerljivo i neće biti dijeljeni s trećim stranama niti korišteni u druge svrhe. Više informacija pronađite u <a href="gdpr.html" style="text-decoration:underline;color:inherit">Politici privatnosti</a>.</p>
 
-        <button class="kontakt-posalji" type="submit" form="kontaktForm">Pošalji</button>
+        <button class="kontakt-posalji" type="submit" form="kontaktForm" data-va="kontakt.kontakt.22">Pošalji</button>
       </div>
     </div>
   </section>
 
-  <footer class="site-footer">
+  <footer class="site-footer" data-va-region="g.footer">
     <div class="site-footer-main">
       <div class="site-footer-inner">
         <a href="index.html" class="footer-logo" aria-label="Vinum Academicum">
-          <img src="assets/img/vinumlogobijeli.svg" alt="Vinum Academicum">
+          <img src="assets/img/vinumlogobijeli.svg" alt="Vinum Academicum" data-va-img="g.logo">
         </a>
-        <p class="site-footer-tagline">Vina rođena na obroncima Papuka, stvorena strpljenjem, s poštovanjem prema zavičaju i vremenu.</p>
+        <p class="site-footer-tagline" data-va="g.footer.vina-ro-ena-na-obroncima-papuka-stvo">Vina rođena na obroncima Papuka, stvorena strpljenjem, s poštovanjem prema zavičaju i vremenu.</p>
 
         <nav class="footer-nav">
-          <a href="index.html#nasa-prica">Naša priča</a>
-          <a href="index.html#terroir">Terroir</a>
-          <a href="index.html#kolekcija-vina">Kolekcija vina</a>
-          <a href="index.html#rudinske-glave">Rudinske glave</a>
-          <a href="kosarica.html">Košarica</a>
-          <a href="kontakt.html">Kontakt</a>
-          <a href="gdpr.html">Privatnost</a>
+          <a href="index.html#nasa-prica" data-va="g.footer.nasa-prica">Naša priča</a>
+          <a href="index.html#terroir" data-va="g.footer.terroir">Terroir</a>
+          <a href="index.html#kolekcija-vina" data-va="g.footer.kolekcija-vina">Kolekcija vina</a>
+          <a href="index.html#rudinske-glave" data-va="g.footer.rudinske-glave">Rudinske glave</a>
+          <a href="kosarica.html" data-va="g.footer.kosarica">Košarica</a>
+          <a href="kontakt.html" data-va="g.footer.kontakt">Kontakt</a>
+          <a href="gdpr.html" data-va="g.footer.privatnost">Privatnost</a>
         </nav>
 
         <div class="footer-line"></div>
 
         <div class="site-footer-grid">
           <div class="footer-col">
-            <h3>Vinum Academium d.o.o.</h3>
-            <p>Vukovarska 17, 34000 Požega</p>
-            <p>OIB: 68603972982</p>
+            <h3 data-va="g.footer.vinum-academium-d-o-o">Vinum Academium d.o.o.</h3>
+            <p data-va="g.footer.vukovarska-17-34000-pozega">Vukovarska 17, 34000 Požega</p>
+            <p data-va="g.footer.oib-68603972982">OIB: 68603972982</p>
           </div>
 
           <div class="footer-col">
-            <h3>Podrum</h3>
-            <p>34335 Podgorje</p>
-            <p>45.4447° N, 17.7836° E</p>
+            <h3 data-va="g.footer.podrum">Podrum</h3>
+            <p data-va="g.footer.34335-podgorje">34335 Podgorje</p>
+            <p data-va="g.footer.45-4447-n-17-7836-e">45.4447° N, 17.7836° E</p>
           </div>
 
           <div class="footer-col">
-            <h3>Kontakt</h3>
-            <a href="tel:+38534621621">+385 (0)34 621 621</a>
-            <a href="mailto:imalcic@ftrr.hr">imalcic@ftrr.hr</a>
+            <h3 data-va="g.footer.kontakt-2">Kontakt</h3>
+            <a href="tel:+38534621621" data-va="g.footer.385-0-34-621-621" data-va-link>+385 (0)34 621 621</a>
+            <a href="mailto:imalcic@ftrr.hr" data-va="g.footer.imalcic-ftrr-hr" data-va-link>imalcic@ftrr.hr</a>
           </div>
         </div>
 
         <div class="site-footer-socials">
-          <a href="https://web.facebook.com/p/Vinum-Academicum-61573366985197/?_rdc=1&amp;_rdr" target="_blank" rel="noopener" aria-label="Facebook" class="icon-fb">f</a>
-          <a href="https://www.instagram.com/vinumacademicum/" target="_blank" rel="noopener" aria-label="Instagram">
+          <a href="https://web.facebook.com/p/Vinum-Academicum-61573366985197/?_rdc=1&amp;_rdr" target="_blank" rel="noopener" aria-label="Facebook" class="icon-fb" data-va-href="g.footer.facebook">f</a>
+          <a href="https://www.instagram.com/vinumacademicum/" target="_blank" rel="noopener" aria-label="Instagram" data-va-href="g.footer.instagram">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <mask id="ig-mask-footer"><rect x="0" y="0" width="24" height="24" fill="#fff"/><circle cx="12" cy="12" r="4" fill="#000"/><circle cx="17.3" cy="6.7" r="1.2" fill="#000"/></mask>
               <rect x="2" y="2" width="20" height="20" rx="6" fill="currentColor" mask="url(#ig-mask-footer)"/>
@@ -318,8 +319,8 @@
       </div>
     </div>
     <div class="site-footer-bottom">
-      <span>© Vinum Academicum. Sva prava pridržana.</span>
-      <span>Zabranjeno konzumiranje alkohola mlađima od 18 godina. Konzumirajte odgovorno.</span>
+      <span data-va="g.footer.vinum-academicum-sva-prava-pridrzana">© Vinum Academicum. Sva prava pridržana.</span>
+      <span data-va="g.footer.zabranjeno-konzumiranje-alkohola-mla">Zabranjeno konzumiranje alkohola mlađima od 18 godina. Konzumirajte odgovorno.</span>
     </div>
   </footer>
 

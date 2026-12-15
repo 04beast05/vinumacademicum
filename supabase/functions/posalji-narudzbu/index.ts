@@ -1,5 +1,5 @@
 // Javna funkcija: kupac šalje narudžbu. Validira sve, sprema atomarno u Postgres (create_order), zatim šalje e-mailove.
-import { corsHeaders, json } from "../_shared/cors.ts";
+import { corsHeaders, json, originAllowed } from "../_shared/cors.ts";
 import { emailOk, oibOk, phoneOk, postalOk, str } from "../_shared/validate.ts";
 import { sendOrderEmail } from "../_shared/notify.ts";
 import { serviceClient } from "../_shared/supabase.ts";
@@ -7,6 +7,7 @@ import { serviceClient } from "../_shared/supabase.ts";
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders(req) });
   if (req.method !== "POST") return json(req, { error: "Metoda nije dopuštena." }, 405);
+  if (!originAllowed(req)) return json(req, { error: "Zahtjev nije dopušten s ove domene." }, 403);
 
   try {
     const b = await req.json();
@@ -49,6 +50,30 @@ Deno.serve(async (req) => {
     p.items = [...agg].map(([product_id, quantity]) => ({ product_id, quantity }));
 
     const sb = serviceClient();
+
+    // Trgovina isključena u panelu (Dijelovi stranice) → narudžbe se ne primaju.
+    try {
+      const { data: shop } = await sb.from("site_settings").select("value").eq("key", "shop_enabled").maybeSingle();
+      if (shop && shop.value === false) return json(req, { error: "Narudžbe putem web-stranice trenutno nisu moguće." }, 403);
+    } catch (_) { /* tablica još ne postoji – ponaša se kao prije */ }
+
+    // Ograničenje učestalosti: najviše 3 narudžbe na sat s istog e-maila i 60 na sat ukupno.
+    // Ponovljeni klik (isti idempotency_key) se ne broji. Ako provjera ne uspije, narudžba se NE blokira.
+    try {
+      const key = p.idempotency_key as string | null;
+      const known = key ? !!(await sb.from("orders").select("id").eq("idempotency_key", key).maybeSingle()).data : false;
+      if (!known) {
+        const since = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+        const emailPattern = (p.email as string).replace(/[\\%_]/g, (c) => "\\" + c);
+        const [byEmail, total] = await Promise.all([
+          sb.from("orders").select("id", { count: "exact", head: true }).ilike("email", emailPattern).gte("created_at", since),
+          sb.from("orders").select("id", { count: "exact", head: true }).gte("created_at", since),
+        ]);
+        if (!byEmail.error && (byEmail.count ?? 0) >= 3) return json(req, { error: "S ove e-mail adrese u zadnjih sat vremena poslano je više narudžbi. Pokušajte kasnije ili nas nazovite." }, 429);
+        if (!total.error && (total.count ?? 0) >= 60) return json(req, { error: "Trenutno zaprimamo velik broj narudžbi. Pokušajte ponovno za nekoliko minuta ili nas nazovite." }, 429);
+      }
+    } catch (e) { console.error("rate limit provjera:", e); }
+
     const { data, error } = await sb.rpc("create_order", { p });
     if (error) {
       const m = error.message ?? "";
